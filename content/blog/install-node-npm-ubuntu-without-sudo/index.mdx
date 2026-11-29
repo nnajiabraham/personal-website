@@ -1,0 +1,34 @@
+---
+title: "Installing Node and npm on Ubuntu without sudo errors"
+slug: install-node-npm-ubuntu-without-sudo
+description: "The links that got Node and npm working on Ubuntu so global installs stop failing with missing write access to /usr/lib/node_modules."
+createdAt: 2019-02-14
+publishedAt: 2019-02-14
+updatedAt: 2026-11-28
+status: published
+template: note
+templateVersion: 1
+tags: [linux, ubuntu, node]
+series: { name: "Ubuntu dev setup, 2019", part: 5 }
+cover: { src: './cover.png', alt: "A flat diagram showing a blocked path above a padlocked SYSTEM folder on the left and three package blocks flowing along a curved olive arrow into a neon green-yellow HOME folder on the right." }
+---
+
+<Callout kind="note" title="2026 note">
+The first link below targets Ubuntu 16.04 and 18.04, both end of life. The nvm route still works. Current install steps are in the [nvm README](https://github.com/nvm-sh/nvm#installing-and-updating) and the [npm docs on resolving EACCES errors](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally).
+</Callout>
+
+Install Node and Npm for Ubuntu:
+
+- [Install the Latest Node.js and NPM Packages on Ubuntu 16.04 / 18.04 LTS](https://websiteforstudents.com/install-the-latest-node-js-and-nmp-packages-on-ubuntu-16-04-18-04-lts/)
+- [npm install -g less does not work](https://stackoverflow.com/questions/33725639/npm-install-g-less-does-not-work)
+
+[https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally)
+
+[creationix/nvm](https://github.com/creationix/nvm#installation)
+
+## Code
+
+```bash
+nvm install <version-of-node>
+nvm alias default node # to use the latest version available
+```

@@ -1,0 +1,28 @@
+---
+title: "Fixing /dev/kvm permission denied for Android emulators on Ubuntu"
+slug: ubuntu-kvm-permission-denied-android-emulator
+description: "The quick fix and links I used when the Android emulator refused to boot an AVD with a /dev/kvm permission error."
+createdAt: 2019-02-14
+publishedAt: 2019-02-14
+updatedAt: 2026-11-28
+status: published
+template: note
+templateVersion: 1
+tags: [linux, ubuntu, android]
+series: { name: "Ubuntu dev setup, 2019", part: 4 }
+cover: { src: './cover.png', alt: "A flat diagram of a smartphone emulator frame connected to a pinned CPU chip through a central permission gate, with an upper dashed path blocked by a rust DENIED padlock and a lower active path passing through a neon green-yellow ALLOWED arrow." }
+---
+
+<Callout kind="note" title="2026 note">
+The `chmod 777` below is a blunt fix. The emulator docs now cover KVM setup, including permissions on `/dev/kvm`, in [Configure hardware acceleration for the Android Emulator](https://developer.android.com/studio/run/emulator-acceleration#vm-linux).
+</Callout>
+
+The following links and resources helped in fixing these issues when trying to run the Android device emulator via Android Studio on Ubuntu:
+
+```bash
+sudo chmod 777 -R /home/folder/Android/Sdk/emulator/
+```
+
+- [KVM is required to run this AVD. Unknown Error! Please file a bug against Android Studio](https://stackoverflow.com/questions/44635879/kvm-is-required-to-run-this-avd-unknown-error-please-file-a-bug-against-androi)
+- [KVM is required to run this AVD](https://askubuntu.com/questions/1050621/kvm-is-required-to-run-this-avd)
+- [Android Studio: /dev/kvm device permission denied](https://stackoverflow.com/questions/37300811/android-studio-dev-kvm-device-permission-denied)

@@ -1,0 +1,27 @@
+---
+title: 'Fixing "permission denied" when saving files in VS Code'
+slug: vscode-permission-denied-retry-as-administrator
+description: "Why VS Code on Linux kept asking me to retry as administrator, and the blunt permissions fix I used in 2019."
+createdAt: 2019-01-28
+publishedAt: 2019-01-28
+updatedAt: 2026-11-28
+status: published
+template: note
+templateVersion: 1
+tags: [linux, vscode]
+cover: { src: './cover.png', alt: "A flat diagram of a code editor with a rust padlock blocking its save badge and a curved dashed olive arrow guiding a document to a neon green-yellow home folder." }
+---
+
+<Callout kind="note" title="2026 note">
+`chmod -R 777` makes the folder writable by every user on the machine. Taking ownership of it is the safer fix: `sudo chown -R $USER:$USER <project_dir_name>`.
+</Callout>
+
+## Ubuntu/Linux VSCode Permission Denied
+
+This is how I fixed this issue with running VSCode on Ubuntu.
+
+Give the folder 777 permission:
+
+```bash
+sudo chmod -R 777 <project_dir_name>
+```
