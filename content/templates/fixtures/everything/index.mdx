@@ -1,0 +1,81 @@
+---
+title: "Fixture: every component and syntax feature"
+slug: everything
+description: "A fixture post that exercises every MDX component and Markdown feature the blog supports. Never published."
+createdAt: 2026-01-10
+publishedAt: 2026-01-12
+updatedAt: 2026-02-01
+status: published
+template: article
+templateVersion: 1
+tags: [fixture, mdx]
+cover: { src: './cover.png', alt: "Stand-in cover: contour lines on warm paper" }
+series: { name: "Fixtures", part: 1 }
+---
+
+This post exists so the build and `validate-content` can prove the pipeline. It joins the index only when `CONTENT_FIXTURES=1`.
+
+## Text and links
+
+A paragraph with *emphasis*, **strong text**, `inline code`, and a [link to the home page](/). Here is a footnote reference.[^1]
+
+> Direction and readiness are separate questions.
+
+- A list item
+- Another list item
+  - A nested item
+
+### A third-level heading
+
+1. First
+2. Second
+
+## Code
+
+```ts {2-3} title="pins.ts"
+// reviewed, never hand-edited
+export const pins = {
+  system: 'sys@v14',
+  candidate: 'cand@v7',
+}
+```
+
+```bash
+make validate-content
+```
+
+## Callouts
+
+<Callout kind="note" title="Why not a database row?">
+A row has no reviewer, no diff, and no blame.
+</Callout>
+
+<Callout kind="tip">
+A tip without a title.
+</Callout>
+
+<Callout kind="warn" title="Do not gate on a metric you cannot reproduce locally">
+If the eval only runs in CI, authors stop reading it.
+</Callout>
+
+## Images
+
+![A small diagram of three boxes joined by arrows](./diagram.png)
+
+![The same diagram, with a caption](./diagram.png "Captions come from the image title.")
+
+## Table
+
+| Category | Metric | Threshold | Blocking |
+| --- | --- | --- | --- |
+| Correctness | exact match on golden set | 1.0 pt | yes |
+| Latency | p95 end to end | +15% | warn |
+
+- [x] A finished task
+- [ ] An open task
+
+## Video
+
+<YouTube id="dQw4w9WgXcQ" title="A stand-in video" duration="3:32" />
+
+[^1]: The footnote text.
