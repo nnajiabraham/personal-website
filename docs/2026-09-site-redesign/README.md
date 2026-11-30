@@ -1,6 +1,6 @@
 # 2026-09 site redesign: nnajiabraham.com
 
-Status: **planning complete, owner decisions recorded (2026-09-24), not implemented**. Target stack is TanStack Start (React, fully prerendered at launch, server functions possible later) on Netlify. Chosen direction: B (groundcrew) plus C's dark album tile. Production is still the Vite + React SPA in `src/`; nothing in this folder is built or deployed.
+Status: **implemented on `redesign/tanstack-start` (2026-11-28), awaiting a deploy preview review**. Stack: TanStack Start (React, fully prerendered, server functions possible later) on Netlify. Design: the `keys` variant with the `signal` waveform and the `contour` background (plan D20). What was cut and what deviates is in plan D25 and D26.
 
 ## Files
 
@@ -11,6 +11,7 @@ Status: **planning complete, owner decisions recorded (2026-09-24), not implemen
 | [`blog-architecture.md`](./blog-architecture.md) | TanStack Start blog design: MDX via `@mdx-js/rollup` plus an in-repo content-index Vite plugin (comparison against Velite, content-collections, and a unified script), folder layout, frontmatter schema per template, template versioning, new-post generator, media/embeds, drafts, RSS/sitemap/llms.txt/robots as prerendered server routes. |
 | [`content-migration.md`](./content-migration.md) | Medium post inventory, NDA-safe project entries for the Projects page, and blog-post ideas. |
 | [`mockups/`](./mockups/README.md) | Three static HTML/CSS directions (`a-fieldnotes`, `b-groundcrew`, `c-greenhouse`), each with home, blog post, and about pages, plus `screenshots/` at 1440 and 390 wide. Chosen: `b-groundcrew` plus the `.tile--music` album tile from `c-greenhouse`. Design variants built during implementation go in `mockups/variants/<name>/`. |
+| [`guides/tanstack-start-project-guide.md`](./guides/tanstack-start-project-guide.md) | How the built site uses TanStack Start: layout, routes, prerendering, the content index, copy files, tokens, motion, gotchas. |
 | `mockups/assets/` | Owner photos used by the mockups (already ≤1600px wide). |
 
 ## How to review
