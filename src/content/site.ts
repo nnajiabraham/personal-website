@@ -97,7 +97,7 @@ export const home = {
     /** How many recent posts join the external entries on Home. */
     recentPosts: 3,
     /** Row order on Home. Each slot takes the next entry of that group; leftovers follow. */
-    order: ['work', 'work', 'work', 'work', 'work', 'writing', 'writing', 'music', 'work', 'writing', 'work', 'writing'],
+    order: ['writing', 'work', 'work', 'work', 'work', 'work', 'writing', 'music', 'work', 'writing', 'work', 'writing'],
     music: {
       title: 'I also make lo-fi. This is the album.',
       description: {
