@@ -11,10 +11,10 @@ const ALBUM_ID = '4uDZESDQhmIwc47G8Qesko'
 export type Social = { id: string; label: string; handle: string; url: string }
 
 export const socials: Social[] = [
-  { id: 'github', label: 'GitHub', handle: 'nnajiabraham', url: 'https://github.com/nnajiabraham' },
   { id: 'linkedin', label: 'LinkedIn', handle: 'in/nnajiabraham', url: 'https://www.linkedin.com/in/nnajiabraham' },
-  { id: 'medium', label: 'Medium', handle: '@nnajiabraham', url: 'https://medium.com/@nnajiabraham' },
+  { id: 'github', label: 'GitHub', handle: 'nnajiabraham', url: 'https://github.com/nnajiabraham' },
   { id: 'twitter', label: 'Twitter/X', handle: '@nnajiabraham', url: 'https://twitter.com/nnajiabraham' },
+  { id: 'medium', label: 'Medium', handle: '@nnajiabraham', url: 'https://medium.com/@nnajiabraham' },
   { id: 'spotify', label: 'Spotify', handle: 'Artist page', url: 'https://open.spotify.com/artist/4nea0DllTPwOWq3lWNZE8Q' },
   { id: 'youtube', label: 'YouTube', handle: 'Album playlist', url: 'https://youtube.com/playlist?list=OLAK5uy_nOHGSScfouChxDb1TgdJb78s-gFCJEWbw' },
 ]
@@ -97,7 +97,7 @@ export const home = {
     /** How many recent posts join the external entries on Home. */
     recentPosts: 3,
     /** Row order on Home. Each slot takes the next entry of that group; leftovers follow. */
-    order: ['work', 'writing', 'writing', 'music', 'work', 'writing', 'work', 'writing', 'work'],
+    order: ['work', 'work', 'work', 'work', 'work', 'writing', 'writing', 'music', 'work', 'writing', 'work', 'writing'],
     music: {
       title: 'I also make lo-fi. This is the album.',
       description: {
@@ -235,7 +235,7 @@ export const contact = {
   meta: {
     title: 'Contact · Abraham Nnaji',
     description:
-      'Get in touch with Abraham Nnaji by email, or find his work on GitHub, LinkedIn, Medium, Twitter/X, Spotify, and YouTube.',
+      'Get in touch with Abraham Nnaji by email, or find his work on LinkedIn, GitHub, Twitter/X, Medium, Spotify, and YouTube.',
   },
   eyebrow: 'Contact',
   heading: 'Say hello',

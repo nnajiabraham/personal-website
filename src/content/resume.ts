@@ -6,12 +6,12 @@ export const resume = {
   meta: {
     title: 'Resume · Abraham Nnaji',
     description:
-      'Resume of Abraham Nnaji, Senior Software Engineer in BC, Canada: engineering platforms, multi-tenant PaaS, payments, and AWS.',
+      'Resume of Abraham Nnaji, Senior Software Engineer in BC, Canada: agent platforms on AWS Bedrock AgentCore, LLMOps, multi-tenant PaaS, and payments.',
   },
   eyebrow: 'Resume',
   heading: 'Resume',
   intro:
-    'Senior Software Engineer in BC, Canada. Now: engineering platforms for production agents. Before: multi-tenant PaaS, payments, AWS.',
+    'Senior Software Engineer in BC, Canada. Now: the platform production agents run on, from infrastructure to evals and tracing. Before: multi-tenant PaaS, payments, AWS.',
   pdf: null as { label: string; href: string } | null,
   pdfPending: 'A PDF version is on the way. Until then, email me and I will send one.',
   experienceHeading: 'Experience',
@@ -22,10 +22,12 @@ export const resume = {
       period: 'Feb 2023 to present',
       location: 'Toronto, ON (remote)',
       highlights: [
-        'Building engineering platforms that power production agents and improve developer workflows: shared cloud infrastructure, shipping pipelines with eval gates, and tracing.',
-        'Owned the investigation, architecture, and implementation of the migration from a legacy payment provider to Stripe, with zero failed migrations at final reconciliation.',
-        'Re-architected pricing and storage into secure multi-tenant systems that power B2B2C partner launches.',
-        'Led accessibility, design system, and developer experience work that improved velocity and onboarding across teams.',
+        'Lead the org-wide agents platform on AWS Bedrock AgentCore. Wrote the rollout plan from proof of concept to multi-team production and built the 12 versioned OpenTofu module families agents deploy on: runtimes, gateways, memory, networking, and per-agent Postgres.',
+        'Built the path from commit to production for agents: a starter template on FastAPI and Strands Agents with guardrail hooks on by default, CircleCI-triggered CodeBuild deploys with scoped roles, Langfuse tracing with working cost attribution, and prompt releases gated by golden-set evals.',
+        'Shipped the first production platform agent, which turns static-analysis issues into fix PRs through MCP tools, and a retrieval-augmented classifier for a regulated code set using pgvector, HNSW, and candidate-only generation.',
+        'Designed Cove, an internal platform where non-engineers build and publish apps with coding agents while engineering owns sign-in, data access, and publish checks.',
+        'Founded the shared skills library for AI-assisted engineering, now maintained by more than eight contributors, and built the security scanner that let non-engineering teams publish AI-generated email templates safely.',
+        'Before the agents work: led the migration from a legacy payment provider to Stripe with zero failed migrations at reconciliation, locked pricing behind a single write service, built multi-tenant storage for partner launches, and drove the design system and accessibility work through a rebrand.',
       ],
     },
     {
@@ -64,8 +66,9 @@ export const resume = {
   ],
   skillsHeading: 'Skills',
   skills: [
-    { label: 'Platforms', value: 'AWS, OpenTofu and Terraform, CDK, Postgres, CI/CD' },
-    { label: 'Agents', value: 'Eval harnesses, prompt promotion, tracing, retrieval' },
+    { label: 'Agents', value: 'AWS Bedrock AgentCore, Strands Agents, MCP, Bedrock Guardrails, RAG with pgvector' },
+    { label: 'LLMOps', value: 'Langfuse tracing and prompt management, golden-set evals as release gates, token and cost attribution' },
+    { label: 'Platforms', value: 'AWS, OpenTofu and Terraform, CDK, Kubernetes, Postgres, CircleCI and CodeBuild' },
     { label: 'Languages', value: 'TypeScript, Python, Go, Java' },
     { label: 'Frontend', value: 'React, design systems, accessibility' },
   ],
