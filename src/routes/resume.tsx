@@ -1,12 +1,16 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { resume } from '@/content/resume'
-import { site } from '@/content/site'
+import { SITE_URL, site, socials } from '@/content/site'
 import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/resume')({
   head: () => pageHead({ ...resume.meta, path: '/resume/' }),
   component: ResumePage,
 })
+
+const printLinks = socials
+  .filter((social) => social.id === 'linkedin' || social.id === 'github')
+  .map((social) => social.url.replace('https://', '').replace('www.', ''))
 
 function ResumePage() {
   return (
@@ -15,20 +19,14 @@ function ResumePage() {
         <p className="mono">{resume.eyebrow}</p>
         <h1>{site.name}</h1>
         <p className="lede">{resume.intro}</p>
-        {resume.pdf ? (
-          <div className="actions">
-            <a className="btn btn-ink" href={resume.pdf.href}>
-              <span>{resume.pdf.label}</span>
-            </a>
-          </div>
-        ) : (
-          <p className="page-links">
-            <span>{resume.pdfPending}</span>
-            <a className="link" href={site.emailHref}>
-              {site.email}
-            </a>
-          </p>
-        )}
+        <p className="print-only">
+          {[SITE_URL.replace('https://', ''), site.email, ...printLinks].join(' · ')}
+        </p>
+        <div className="actions">
+          <a className="btn btn-ink" href={resume.pdf.href} download>
+            <span>{resume.pdf.label}</span>
+          </a>
+        </div>
       </header>
 
       <section className="wrap wrap--read sheet about-sec" aria-labelledby="experience">
@@ -54,7 +52,7 @@ function ResumePage() {
 
       <section className="wrap wrap--read sheet about-sec" aria-labelledby="skills">
         <h2 id="skills">{resume.skillsHeading}</h2>
-        <dl className="pwo pwo--flat">
+        <dl className="pwo">
           {resume.skills.map((skill) => (
             <div key={skill.label}>
               <dt>{skill.label}</dt>
@@ -62,6 +60,32 @@ function ResumePage() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="wrap wrap--read sheet about-sec" aria-labelledby="certifications">
+        <h2 id="certifications">{resume.certificationsHeading}</h2>
+        <ul className="credentials">
+          {resume.certifications.map((cert) => (
+            <li key={cert.name}>
+              <span>{cert.name}</span>
+              <span className="mono">{cert.date}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="wrap wrap--read sheet about-sec" aria-labelledby="education">
+        <h2 id="education">{resume.educationHeading}</h2>
+        <ul className="credentials">
+          {resume.education.map((entry) => (
+            <li key={entry.school}>
+              <span>
+                {entry.program} · {entry.school}
+              </span>
+              <span className="mono">{entry.period}</span>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   )

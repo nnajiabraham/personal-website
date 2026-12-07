@@ -33,11 +33,10 @@ export const site = {
     ariaLabel: 'Primary',
     items: [
       { label: 'Home', to: '/' },
-      { label: 'About', to: '/about' },
-      { label: 'Writing', to: '/blog' },
-      { label: 'Work', to: '/projects' },
-      { label: 'Resume', to: '/resume' },
-      { label: 'Contact', to: '/contact' },
+      { label: 'About', to: '/about/' },
+      { label: 'Writing', to: '/blog/' },
+      { label: 'Resume', to: '/resume/' },
+      { label: 'Contact', to: '/contact/' },
     ],
   },
   rss: { label: 'RSS', url: '/rss.xml' },
@@ -46,12 +45,11 @@ export const site = {
     status: {
       prefix: 'status:',
       items: [
-        'building engineering platforms',
-        'powering production agents',
-        'listening to lo-fi',
+        'building the agents platform',
+        'making lo-fi',
         'flying: PPL in progress',
-        'wiring Arduino garden sensors',
-        'watching the F1 midfield',
+        'out in the garden',
+        'watching soccer and F1',
       ],
     },
     copyright: '© 2026 Abraham Nnaji · BC, Canada · no tracking',
@@ -66,26 +64,16 @@ export const home = {
   meta: {
     title: 'Abraham Nnaji · Senior Software Engineer',
     description:
-      'Senior Software Engineer in BC, Canada. Building engineering platforms for production agents and developer workflows. Previously multi-tenant PaaS, payments, and AWS.',
+      'Senior Software Engineer in BC, Canada. Building software since 2018 across insurance, life sciences, workplace giving, and food delivery: cloud infrastructure, multi-tenant PaaS, payments, design systems, and AI agents.',
   },
   hero: {
     eyebrow: { role: 'Senior Software Engineer', location: 'BC, Canada' },
     name: 'Abraham Nnaji',
-    role: "I'm currently building engineering platforms that power production agents and improve developer workflows.",
-    body: 'That means shared cloud infrastructure, shipping pipelines with eval gates, and tracing that explains why a run failed or got expensive. Before agents, I built multi-tenant PaaS systems, ran live payments migrations, and managed a lot of AWS.',
+    role: "Hey, I'm Abraham. Since 2018 I've built software for insurance, life sciences, workplace giving, and food delivery.",
+    body: "The work runs from cloud infrastructure and multi-tenant PaaS to payments, design systems, and lately the platform our production AI agents run on. Off the clock I make lo-fi, garden, watch too much soccer and F1, and I'm still learning to fly. The plane kind.",
     ctaPrimary: { label: 'Email me', href: `mailto:${EMAIL}` },
-    ctaSecondary: { label: 'Resume', to: '/resume' },
+    ctaSecondary: { label: 'Resume', to: '/resume/' },
     photoAlt: headshotAlt,
-  },
-  facts: {
-    ariaLabel: 'At a glance',
-    items: [
-      { label: 'Role', value: 'Senior Software Engineer' },
-      { label: 'Now', value: 'Engineering platforms for production agents', live: true },
-      { label: 'Before', value: 'Multi-tenant PaaS, payments, AWS' },
-      { label: 'Base', value: 'BC, Canada' },
-      { label: 'Off duty', value: 'Lo-fi, Arduino, gardening, F1, student pilot' },
-    ],
   },
   index: {
     srHeading: 'Writing, work, and music',
@@ -97,7 +85,7 @@ export const home = {
     /** How many recent posts join the external entries on Home. */
     recentPosts: 3,
     /** Row order on Home. Each slot takes the next entry of that group; leftovers follow. */
-    order: ['writing', 'work', 'work', 'work', 'work', 'work', 'writing', 'music', 'work', 'writing', 'work', 'writing'],
+    order: ['writing', 'work', 'work', 'work', 'writing', 'music', 'work', 'writing', 'work', 'writing', 'work'],
     music: {
       title: 'I also make lo-fi. This is the album.',
       description: {
@@ -121,8 +109,8 @@ export const home = {
       stamp: 'Cleared for release',
       text: 'Work I can talk about. The rest is under NDA, which is a compliment to the work.',
     },
-    moreWork: { label: 'All work', to: '/projects' },
-    moreWriting: { label: 'All writing', to: '/blog' },
+    moreWork: { label: 'Resume', to: '/resume/' },
+    moreWriting: { label: 'All writing', to: '/blog/' },
   },
 } as const
 
@@ -130,7 +118,7 @@ export const about = {
   meta: {
     title: 'About · Abraham Nnaji',
     description:
-      'Senior Software Engineer in BC, Canada building platforms for production agents and developer workflows. Outside work: lo-fi music, Arduino, gardening, F1, and flight training.',
+      'Senior Software Engineer in BC, Canada building platforms for production agents and developer workflows. Outside work: lo-fi music, gardening, soccer, F1, and flight training.',
   },
   header: {
     eyebrow: 'About',
@@ -176,7 +164,7 @@ export const about = {
           alt: 'Sitting on a low stone wall in front of dense evergreen foliage, wearing sunglasses and black overalls with one strap unbuckled.',
           caption: 'Outdoors · garden season',
         },
-        body: 'I spend warm months in the garden and tinker with Arduino and small electronics, mostly sensors and small builds that keep me close to hardware.',
+        body: 'I spend the warm months in the garden. It is the one project where waiting is the whole strategy.',
       },
       {
         photo: {
@@ -192,18 +180,6 @@ export const about = {
     ],
   },
   elsewhere: { heading: 'Elsewhere', emailLabel: 'Email' },
-} as const
-
-export const projects = {
-  meta: {
-    title: 'Work · Abraham Nnaji',
-    description:
-      'Selected engineering work by Abraham Nnaji across AI agent platforms, developer tooling, payments migrations, multi-tenant systems, and side projects.',
-  },
-  eyebrow: 'Work',
-  heading: 'Cleared for Release',
-  intro: 'Work I can talk about. The rest is under NDA, which is a compliment to the work.',
-  field: { problem: 'Problem', did: 'What I did', outcome: 'Outcome' },
 } as const
 
 export const blog = {

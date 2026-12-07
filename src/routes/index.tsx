@@ -15,7 +15,7 @@ export const Route = createFileRoute('/')({
 const entries = getHomeEntries()
 
 function HomePage() {
-  const { hero, facts } = home
+  const { hero } = home
   return (
     <>
       <section className="wrap sheet hero" aria-labelledby="name">
@@ -43,17 +43,6 @@ function HomePage() {
         <div className="hero-photo">
           <img src={headshot} alt={hero.photoAlt} width={144} height={192} />
         </div>
-        <dl className="facts" aria-label={facts.ariaLabel}>
-          {facts.items.map((fact) => (
-            <div key={fact.label}>
-              <dt>{fact.label}</dt>
-              <dd>
-                {'live' in fact && <span className="live" aria-hidden="true" />}
-                {fact.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
         <Wave />
       </section>
       <Finder entries={entries} />

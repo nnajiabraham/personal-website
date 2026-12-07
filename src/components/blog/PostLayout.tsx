@@ -47,7 +47,7 @@ function Series({ post }: { post: Post }) {
             {part.slug === post.slug ? (
               <span aria-current="page">{part.title}</span>
             ) : (
-              <Link className="link" to="/blog/$slug" params={{ slug: part.slug }}>
+              <Link className="link" to="/blog/$slug/" params={{ slug: part.slug }}>
                 {part.title}
               </Link>
             )}
@@ -64,7 +64,7 @@ function Pager({ slug }: { slug: string }) {
   return (
     <nav className="sheet pager" aria-label="Adjacent posts">
       {previous ? (
-        <Link to="/blog/$slug" params={{ slug: previous.slug }}>
+        <Link to="/blog/$slug/" params={{ slug: previous.slug }}>
           <span className="mono">
             <span className="arrow arrow--back" aria-hidden="true">
               ←
@@ -77,7 +77,7 @@ function Pager({ slug }: { slug: string }) {
         <span />
       )}
       {next && (
-        <Link className="next" to="/blog/$slug" params={{ slug: next.slug }}>
+        <Link className="next" to="/blog/$slug/" params={{ slug: next.slug }}>
           <span className="mono">
             {blog.post.next}{' '}
             <span className="arrow" aria-hidden="true">
@@ -99,7 +99,7 @@ export function PostLayout({ post, children }: { post: Post; children: ReactNode
     <article className={`wrap wrap--wide post post--${post.template}`}>
       <header className="sheet article-head">
         <div className="top">
-          <Link className="mono link back" to="/blog">
+          <Link className="mono link back" to="/blog/">
             <span className="arrow arrow--back" aria-hidden="true">
               ←
             </span>{' '}
@@ -128,7 +128,7 @@ export function PostLayout({ post, children }: { post: Post; children: ReactNode
           </span>
           <span className="tags">
             {post.tags.map((tag) => (
-              <Link className="tag" key={tag} to="/blog/tags/$tag" params={{ tag }}>
+              <Link className="tag" key={tag} to="/blog/tags/$tag/" params={{ tag }}>
                 {tag}
               </Link>
             ))}

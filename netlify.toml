@@ -11,3 +11,9 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The Work page folded into Home and Resume.
+[[redirects]]
+  from = "/projects/*"
+  to = "/resume/"
+  status = 301

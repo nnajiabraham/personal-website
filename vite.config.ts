@@ -16,7 +16,14 @@ export default defineConfig({
     imagetools(),
     contentIndex(),
     tanstackStart({
-      prerender: { enabled: true, crawlLinks: true, failOnError: true, autoSubfolderIndex: true },
+      prerender: {
+        enabled: true,
+        crawlLinks: true,
+        failOnError: true,
+        autoSubfolderIndex: true,
+        // Files in public/ (the resume PDF) are copied as is; crawling them breaks the prerender fetch.
+        filter: (page) => !/\.(pdf|png|svg|jpe?g|webp)$/.test(page.path),
+      },
       // Every static page, published slug, tag page, feed and /404, from the same scan the index uses.
       pages: prerenderPages(),
       // Our own /sitemap.xml route is the single source.

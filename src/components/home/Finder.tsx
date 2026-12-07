@@ -1,8 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { Glyph } from '@/components/Glyph'
 import { Highlight } from '@/components/Highlight'
-import { WorkDetails } from '@/components/WorkDetails'
 import { WritingRow } from '@/components/WritingRow'
 import type { IndexEntry, IndexGroup } from '@/content/home-index'
 import { home } from '@/content/site'
@@ -12,7 +10,7 @@ type Kind = 'all' | IndexGroup
 
 const KINDS: Kind[] = ['all', 'writing', 'work', 'music']
 const LEGEND_KEYS = new Set(['/', 'ArrowUp', 'ArrowDown', 'j', 'k', 'Enter'])
-const PRIMARY = 'a.row, button.row, .cover, iframe'
+const PRIMARY = 'a.row, .cover, iframe'
 const copy = home.index
 
 const isKind = (value: string): value is IndexGroup =>
@@ -127,7 +125,6 @@ export function Finder({ entries }: { entries: IndexEntry[] }) {
   const [chosenKind, setChosenKind] = useState<Kind | null>(null)
   const [hovered, setHovered] = useState<string | null>(null)
   const [focused, setFocused] = useState<string | null>(null)
-  const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set())
   const [playing, setPlaying] = useState(false)
   const [filtered, setFiltered] = useState(false)
   const [pressedKey, setPressedKey] = useState<string | null>(null)
@@ -166,12 +163,6 @@ export function Finder({ entries }: { entries: IndexEntry[] }) {
     setChosenKind(value)
     setFiltered(true)
   }
-  const toggle = (id: string) =>
-    setExpanded((open) => {
-      const next = new Set(open)
-      if (!next.delete(id)) next.add(id)
-      return next
-    })
   const play = () => {
     setPlaying(true)
     document.dispatchEvent(new CustomEvent(ALBUM_PLAY_EVENT))
@@ -202,13 +193,15 @@ export function Finder({ entries }: { entries: IndexEntry[] }) {
       if (e.metaKey || e.ctrlKey || e.altKey) return
       const target = e.target as HTMLElement
       const input = inputRef.current
+      // Work rows have nothing to open, so keyboard movement skips them.
+      const stops = visible.map((entry) => entry.id).filter((id) => primaryOf(id))
       if (target === input) {
         if (e.key === 'ArrowDown') {
           e.preventDefault()
-          go(visible[0]?.id)
+          go(stops[0])
         } else if (e.key === 'Enter') {
           e.preventDefault()
-          go(selected ?? visible[0]?.id)?.click()
+          go(selected ?? stops[0])?.click()
         } else if (e.key === 'Escape') {
           if (query) changeQuery('')
           else input?.blur()
@@ -229,10 +222,10 @@ export function Finder({ entries }: { entries: IndexEntry[] }) {
       // Arrow keys outside the list keep scrolling the page.
       if (!currentId && e.key.startsWith('Arrow')) return
       e.preventDefault()
-      const i = visible.findIndex((entry) => entry.id === currentId)
-      if (down) go(visible[Math.min(i + 1, visible.length - 1)]?.id)
+      const i = currentId ? stops.indexOf(currentId) : -1
+      if (down) go(stops[Math.min(i + 1, stops.length - 1)])
       else if (i <= 0) input?.focus()
-      else go(visible[i - 1]?.id)
+      else go(stops[i - 1])
     }
     document.addEventListener('keydown', onKeyDown)
     return () => {
@@ -358,35 +351,21 @@ export function Finder({ entries }: { entries: IndexEntry[] }) {
                   <MusicRow playing={playing} onPlay={play} tokens={tokens} />
                 )}
                 {entry.group === 'work' && (
-                  <>
-                    <button
-                      className="row"
-                      type="button"
-                      aria-expanded={expanded.has(entry.id)}
-                      aria-controls={`${entry.id}-panel`}
-                      onClick={() => toggle(entry.id)}
-                    >
-                      <span className="kind">{copy.kind.work}</span>
-                      <span className="main">
-                        <span className="t">
-                          <Highlight text={entry.work.title} tokens={tokens} />
-                        </span>
-                        <span className="d">
-                          <Highlight text={entry.work.summary} tokens={tokens} />
-                        </span>
+                  <div className="row row--static">
+                    <span className="kind">{copy.kind.work}</span>
+                    <span className="main">
+                      <span className="t">
+                        <Highlight text={entry.work.title} tokens={tokens} />
                       </span>
-                      <span className="meta">
-                        <span>{entry.work.meta[0]}</span>
-                        <span>{entry.work.meta[1]}</span>
+                      <span className="d">
+                        <Highlight text={entry.work.summary} tokens={tokens} />
                       </span>
-                      <Glyph kind="plus" />
-                    </button>
-                    <div className="panel" id={`${entry.id}-panel`}>
-                      <div>
-                        <WorkDetails entry={entry.work} tokens={tokens} />
-                      </div>
-                    </div>
-                  </>
+                    </span>
+                    <span className="meta">
+                      <span>{entry.work.meta[0]}</span>
+                      <span>{entry.work.meta[1]}</span>
+                    </span>
+                  </div>
                 )}
               </li>
             )

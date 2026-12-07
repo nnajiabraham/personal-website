@@ -38,14 +38,14 @@ export function TagChips({
 }) {
   return (
     <nav className="chips" aria-label="Topics">
-      <Link className="chip" to="/blog" aria-current={current ? undefined : 'page'}>
+      <Link className="chip" to="/blog/" aria-current={current ? undefined : 'page'}>
         {blog.filterAll}
       </Link>
       {tags.map(({ tag, count }) => (
         <Link
           className="chip"
           key={tag}
-          to="/blog/tags/$tag"
+          to="/blog/tags/$tag/"
           params={{ tag }}
           aria-current={tag === current ? 'page' : undefined}
         >

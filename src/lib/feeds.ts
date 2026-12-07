@@ -1,5 +1,5 @@
 import { getPosts, getTags } from '@/content'
-import { about, blog, contact, home, projects, site } from '@/content/site'
+import { about, blog, contact, home, site } from '@/content/site'
 import { resume } from '@/content/resume'
 import { absoluteUrl } from './seo'
 
@@ -10,7 +10,6 @@ const staticPages = [
   { path: '/', ...home.meta },
   { path: '/about/', ...about.meta },
   { path: '/blog/', ...blog.meta },
-  { path: '/projects/', ...projects.meta },
   { path: '/resume/', ...resume.meta },
   { path: '/contact/', ...contact.meta },
 ]
