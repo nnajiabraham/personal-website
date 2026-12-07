@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt promotion is a release, not a deploy · Abraham Nnaji</title>
+  <meta name="description" content="Pins, eval gates, and letting approvers review a diff without production access.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Abraham Nnaji, home">
+        <svg class="monogram" viewBox="0 0 30 26" aria-hidden="true"><path d="M1.5 20 L7.5 2 L13.5 20 M4 13 L11 13 M17 20 L17 2 L28 20 L28 2"/><path class="rule" d="M1 24.5 L29 24.5"/></svg>
+        <span>Abraham Nnaji</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog-post.html" aria-current="page">Blog</a></li>
+          <li><a href="index.html#index">Projects</a></li>
+          <li><a href="#">Resume</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li aria-hidden="true" class="indicator"></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post">
+      <div class="band">
+        <canvas class="contour contour--band" aria-hidden="true"></canvas>
+        <header class="article-head container grid">
+          <div class="col-label">
+            <a class="mono link back" href="index.html#index"><span class="arrow arrow--back" aria-hidden="true">←</span> Index</a>
+            <p class="mono">Shipping agents · part 2</p>
+          </div>
+          <div class="col-body">
+            <p class="mono">Post · agents · evals · ci-cd</p>
+            <h1>Prompt promotion is a release, not a deploy</h1>
+            <p class="lede">A prompt change can alter behaviour as much as a code change, but most teams ship it like a config edit. Here is the pipeline we settled on: pinned versions, an eval gate, and approvals that do not require production access.</p>
+            <dl class="legend" aria-label="Post details">
+              <div><dt>Published</dt><dd><time datetime="2026-08-30">30 Aug 2026</time></dd></div>
+              <div><dt>Updated</dt><dd><time datetime="2026-09-02">02 Sep 2026</time></dd></div>
+              <div><dt>Reading</dt><dd>9 min · 1,840 words</dd></div>
+              <div><dt>Series</dt><dd>Shipping agents, part 2</dd></div>
+              <div><dt>Tags</dt><dd><span class="tags"><a class="tag" href="#">agents</a><a class="tag" href="#">evals</a><a class="tag" href="#">ci-cd</a></span></dd></div>
+            </dl>
+          </div>
+        </header>
+      </div>
+
+      <div class="article-body container grid">
+        <nav class="toc" aria-label="On this page">
+          <p class="mono">On this page</p>
+          <ol>
+            <li><a href="#wrong-frame">Why “deploy” is the wrong frame</a></li>
+            <li><a href="#pins">Pins</a></li>
+            <li><a href="#eval-gate">The eval gate</a></li>
+            <li><a href="#approvals">Approvals without production access</a></li>
+            <li><a href="#talk">The talk version</a></li>
+            <li><a href="#cost">What it cost</a></li>
+          </ol>
+        </nav>
+        <div class="col-body">
+        <div class="prose">
+          <h2 id="wrong-frame">Why “deploy” is the wrong frame</h2>
+          <p>A deploy moves an artifact you have already decided to trust. A prompt edit changes what the artifact <em>does</em>. When we treated prompts as configuration, three things happened within a quarter: an approver waved through a change they could not evaluate, a rollback restored code but not the prompt, and nobody could say which prompt produced a given trace.</p>
+          <p>Treating promotion as a release fixes all three, and it costs one extra YAML file per agent.<sup id="fnref1"><a href="#fn1">1</a></sup></p>
+
+          <h2 id="pins">Pins</h2>
+          <p>Every environment references prompts by an immutable version, never by <code>latest</code>. The pin file is committed next to the agent and reviewed like code:</p>
+          <div class="codeblock">
+            <div class="codebar"><span>prompts.pins.yaml</span><button class="copy" type="button">Copy</button></div>
+<pre><code><span class="tok-c"># reviewed, never hand-edited in prod</span>
+<span class="tok-k">agent</span>: underwriting-classifier
+<span class="tok-k">environments</span>:
+  <span class="tok-k">staging</span>:
+    <span class="tok-k">system</span>: <span class="tok-s">"sys@v14"</span>
+    <span class="tok-k">candidate-selection</span>: <span class="tok-s">"cand@v7"</span>
+<span class="hl">  <span class="tok-k">production</span>:</span>
+<span class="hl">    <span class="tok-k">system</span>: <span class="tok-s">"sys@v13"</span>   <span class="tok-c"># promoted 2026-08-21, eval run 4412</span></span>
+    <span class="tok-k">candidate-selection</span>: <span class="tok-s">"cand@v7"</span></code></pre>
+          </div>
+          <p>The highlighted lines are the only ones a promotion PR touches. That makes the diff legible to someone who has never opened the prompt.</p>
+
+          <div class="callout callout-note">
+            <span class="kind">Note</span>
+            <div><p class="callout-title">Why not a database row?</p><p>We tried it. A row has no reviewer, no diff, and no blame. Git already does all three; the pipeline just had to stop pretending prompts were special.</p></div>
+          </div>
+
+          <h2 id="eval-gate">The eval gate</h2>
+          <p>A promotion PR triggers the eval runner against the candidate pins. The gate compares to the current production pins on the same golden set and blocks the merge if any category regresses beyond its threshold.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Category</th><th>Metric</th><th>Threshold</th><th>Blocking</th></tr></thead>
+            <tbody>
+              <tr><td>Correctness</td><td>exact match on golden set</td><td>−1.0 pt</td><td>yes</td></tr>
+              <tr><td>Refusals</td><td>false-refusal rate</td><td>+0.5 pt</td><td>yes</td></tr>
+              <tr><td>Format</td><td>schema-valid outputs</td><td>−0.0 pt</td><td>yes</td></tr>
+              <tr><td>Latency</td><td>p95 end-to-end</td><td>+15%</td><td>warn</td></tr>
+              <tr><td>Cost</td><td>tokens per task</td><td>+10%</td><td>warn</td></tr>
+            </tbody>
+          </table></div>
+          <p>Two honest notes. First, thresholds are within run-to-run noise on small sets; we quote the larger-sample headline and treat single-run wins with suspicion. Second, “warn” categories were “blocking” for a month and taught us nothing except how to click override.</p>
+
+          <div class="callout callout-warn">
+            <span class="kind">Warn</span>
+            <div><p class="callout-title">Do not gate on a metric you cannot reproduce locally</p><p>If the eval only runs in CI, authors will stop reading it. The runner is a one-line make target and the golden set is in the repo.</p></div>
+          </div>
+
+          <h2 id="approvals">Approvals without production access</h2>
+          <p>The approver sees the pin diff, the eval report, and three side-by-side sample outputs. They do not see production, and they do not need to. This is the enablement framing: the gate is the thing that made it possible to say yes to more people approving.</p>
+          <blockquote>Nothing argues against the direction; three things argue against rolling out as-is.</blockquote>
+          <p>That sentence, from a review, became the template for every promotion comment. Direction and readiness are separate questions.</p>
+
+          <h2 id="talk">The talk version</h2>
+          <p>A twenty-minute internal version of this post, lightly redacted. Click to load the player; nothing from YouTube loads until you do.</p>
+          <figure>
+            <button class="yt" data-embed="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" data-title="Talk: prompt promotion as a release" aria-label="Play video">
+              <span><span class="play"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Play · 21:04</span>
+            </button>
+            <figcaption>Recorded for an internal learning session, 2026.</figcaption>
+          </figure>
+
+          <h2 id="cost">What it cost</h2>
+          <ul>
+            <li>One pins file per agent and a 40-line schema.</li>
+            <li>An eval runner we already had, made to accept two pin sets.</li>
+            <li>Roughly a day of arguing about thresholds, which was the useful part.</li>
+          </ul>
+          <p>Reversible first step, stated migration path: if this turns out to be wrong, delete the pins file and you are back to config edits. We have not wanted to.</p>
+
+          <hr>
+          <section class="footnotes" aria-label="Footnotes">
+            <ol>
+              <li id="fn1">Plus an eval run per promotion, which is the real cost. Budget for it. <a href="#fnref1" aria-label="Back to content">↩</a></li>
+            </ol>
+          </section>
+        </div>
+        </div>
+      </div>
+
+      <footer class="article-foot container grid">
+        <nav class="pager col-body" aria-label="Adjacent posts">
+          <a href="#"><span class="mono"><span class="arrow arrow--back" aria-hidden="true">←</span> Previous</span><span>Safety rails by default in agent scaffolds</span></a>
+          <a href="#" class="next"><span class="mono">Next <span class="arrow" aria-hidden="true">→</span></span><span>Constrained generation for regulated RAG</span></a>
+        </nav>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="footer container grid">
+    <div class="col-body">
+      <p class="lead">Recruiting, a question about a post, or a soccer take. Email works best.</p>
+      <a class="big link" href="mailto:hello@nnajiabraham.com">hello@nnajiabraham.com</a>
+      <ul class="socials">
+        <li><a href="https://www.github.com/nnajiabraham">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/nnajiabraham">LinkedIn</a></li>
+        <li><a href="https://www.medium.com/@nnajiabraham">Medium</a></li>
+        <li><a href="https://www.twitter.com/nnajiabraham">Twitter</a></li>
+        <li><a href="#">RSS</a></li>
+      </ul>
+      <div class="footer-base">
+        <p class="status"><span class="dot" aria-hidden="true"></span><span class="k">status:</span> <span class="cycle" data-items="building an agents platform|listening to lo-fi|flying: PPL in progress|growing tomatoes, badly|watching the F1 midfield">building an agents platform</span></p>
+        <small>© 2026 Abraham Nnaji · contours drawn live · no tracking</small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

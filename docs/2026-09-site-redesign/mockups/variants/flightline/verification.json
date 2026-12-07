@@ -1,0 +1,287 @@
+{
+  "name": "flightline",
+  "accessibility": [
+    {
+      "route": "index",
+      "violations": []
+    },
+    {
+      "route": "blog-post",
+      "violations": []
+    },
+    {
+      "route": "about",
+      "violations": []
+    }
+  ],
+  "layout": [
+    {
+      "route": "index",
+      "overflow": false,
+      "width": 320,
+      "actual": 320
+    },
+    {
+      "route": "index",
+      "overflow": false,
+      "width": 390,
+      "actual": 390
+    },
+    {
+      "route": "index",
+      "overflow": false,
+      "width": 768,
+      "actual": 768
+    },
+    {
+      "route": "index",
+      "overflow": false,
+      "width": 1024,
+      "actual": 1024
+    },
+    {
+      "route": "index",
+      "overflow": false,
+      "width": 1440,
+      "actual": 1440
+    },
+    {
+      "route": "blog-post",
+      "overflow": false,
+      "width": 320,
+      "actual": 320
+    },
+    {
+      "route": "blog-post",
+      "overflow": false,
+      "width": 390,
+      "actual": 390
+    },
+    {
+      "route": "blog-post",
+      "overflow": false,
+      "width": 768,
+      "actual": 768
+    },
+    {
+      "route": "blog-post",
+      "overflow": false,
+      "width": 1024,
+      "actual": 1024
+    },
+    {
+      "route": "blog-post",
+      "overflow": false,
+      "width": 1440,
+      "actual": 1440
+    },
+    {
+      "route": "about",
+      "overflow": false,
+      "width": 320,
+      "actual": 320
+    },
+    {
+      "route": "about",
+      "overflow": false,
+      "width": 390,
+      "actual": 390
+    },
+    {
+      "route": "about",
+      "overflow": false,
+      "width": 768,
+      "actual": 768
+    },
+    {
+      "route": "about",
+      "overflow": false,
+      "width": 1024,
+      "actual": 1024
+    },
+    {
+      "route": "about",
+      "overflow": false,
+      "width": 1440,
+      "actual": 1440
+    }
+  ],
+  "interactions": {
+    "skip": true,
+    "copy": true,
+    "toc": true,
+    "videoFacade": true,
+    "spotifyFacade": true,
+    "reducedMotion": {
+      "matches": true,
+      "animations": 0,
+      "transitions": false
+    },
+    "projectsAnchor": true,
+    "contactAnchor": true,
+    "emailDestination": true
+  },
+  "mobileAccessibility": [
+    {
+      "name": "flightline",
+      "route": "index",
+      "violations": []
+    },
+    {
+      "name": "flightline",
+      "route": "blog-post",
+      "violations": []
+    },
+    {
+      "name": "flightline",
+      "route": "about",
+      "violations": []
+    }
+  ],
+  "captures": [
+    {
+      "route": "index",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "status": 200,
+      "errors": [],
+      "overflow": false,
+      "images": [
+        {
+          "src": "../../assets/headshot-bw.jpg",
+          "loaded": true,
+          "width": 96,
+          "height": 120
+        }
+      ],
+      "cta": 450.4921875
+    },
+    {
+      "route": "blog-post",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "status": 200,
+      "errors": [],
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "about",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "status": 200,
+      "errors": [],
+      "overflow": false,
+      "images": [
+        {
+          "src": "../../assets/cessna.jpg",
+          "loaded": true,
+          "width": 200,
+          "height": 250
+        },
+        {
+          "src": "../../assets/overalls-greenery.jpg",
+          "loaded": true,
+          "width": 200,
+          "height": 250
+        },
+        {
+          "src": "../../assets/f1-grid.jpg",
+          "loaded": true,
+          "width": 200,
+          "height": 250
+        }
+      ]
+    },
+    {
+      "route": "index",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "errors": [],
+      "overflow": false,
+      "images": [
+        {
+          "src": "../../assets/headshot-bw.jpg",
+          "loaded": true,
+          "width": 64,
+          "height": 80
+        }
+      ],
+      "cta": 480.5859375
+    },
+    {
+      "route": "blog-post",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "errors": [],
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "about",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "errors": [],
+      "overflow": false,
+      "images": [
+        {
+          "src": "../../assets/cessna.jpg",
+          "loaded": true,
+          "width": 200,
+          "height": 250
+        },
+        {
+          "src": "../../assets/overalls-greenery.jpg",
+          "loaded": true,
+          "width": 200,
+          "height": 250
+        },
+        {
+          "src": "../../assets/f1-grid.jpg",
+          "loaded": true,
+          "width": 200,
+          "height": 250
+        }
+      ]
+    }
+  ]
+}

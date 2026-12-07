@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abraham Nnaji · Senior Software Engineer, developer platforms and AI agents infrastructure</title>
+  <meta name="description" content="Platform engineer. Now: agents infrastructure. Before: multi-tenant PaaS, payments, AWS.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Abraham Nnaji, home">
+        <svg class="monogram" viewBox="0 0 30 26" aria-hidden="true"><path d="M1.5 20 L7.5 2 L13.5 20 M4 13 L11 13 M17 20 L17 2 L28 20 L28 2"/><path class="rule" d="M1 24.5 L29 24.5"/></svg>
+        <span>Abraham Nnaji</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog-post.html">Blog</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li aria-hidden="true" class="indicator"></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero grid" aria-labelledby="name">
+      <div class="hero-photo">
+        <img src="../../assets/headshot-bw.jpg" alt="Abraham smiling and looking slightly off camera, black and white portrait" width="160" height="213">
+      </div>
+
+      <div class="hero-body">
+        <div class="eyebrow">
+          <img class="thumb" src="../../assets/headshot-bw.jpg" alt="" width="56" height="56">
+          <p class="mono">Senior Software Engineer</p>
+          <p class="mono">BC, Canada</p>
+        </div>
+        <h1 id="name">Abraham Nnaji</h1>
+        <p class="role">I build developer platforms. Lately that means the infrastructure teams use to ship AI agents safely.</p>
+        <p class="intro">Currently building the platform an organisation deploys its agents on: infrastructure modules, a shipping stack with eval gates, and the tracing that tells you why the bill went up. Before that: a multi-tenant PaaS for partner integrations, a live payments migration, and a lot of AWS.</p>
+        <div class="actions">
+          <a class="btn btn-ink" href="mailto:hello@nnajiabraham.com"><span>Email me</span></a>
+          <a class="btn btn-ghost" href="#"><span>Resume (PDF)</span></a>
+        </div>
+      </div>
+
+      <aside class="hero-plate" aria-label="At a glance">
+        <dl class="kv">
+          <div><dt>Role</dt><dd>Senior Software Engineer</dd></div>
+          <div><dt>Now</dt><dd class="live">Agents platform infrastructure</dd></div>
+          <div><dt>Before</dt><dd><span class="nw">Multi-tenant PaaS</span> · <span class="nw">payments</span> · <span class="nw">AWS</span></dd></div>
+          <div><dt>Base</dt><dd>BC, Canada</dd></div>
+          <div><dt>Off duty</dt><dd>Lo-fi, Arduino, garden, <span class="nw">student pilot</span></dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="sec grid" aria-labelledby="writing">
+      <header class="col-label sec-label">
+        <p class="mono idx">01 / Writing</p>
+        <h2 id="writing">Latest writing</h2>
+        <p class="mono aside">3 of 12</p>
+      </header>
+      <div class="col-body">
+        <div class="ledger">
+          <div class="ledger-head mono" aria-hidden="true"><span>Date</span><span>Title</span><span>Read</span></div>
+          <a class="ledger-row" href="blog-post.html">
+            <span class="date"><time datetime="2026-08-30">2026-08-30</time></span>
+            <span class="title"><span>Prompt promotion is a release, not a deploy</span></span>
+            <span class="tags"><span class="tag">agents</span><span class="tag">evals</span></span>
+            <span class="time">9 min<span class="arrow" aria-hidden="true">→</span></span>
+            <p class="desc">Pins, eval gates, and letting approvers review a diff without production access.</p>
+          </a>
+          <a class="ledger-row" href="blog-post.html">
+            <span class="date"><time datetime="2026-07-12">2026-07-12</time></span>
+            <span class="title"><span>Safety rails by default in agent scaffolds</span></span>
+            <span class="tags"><span class="tag">agents</span><span class="tag">devx</span></span>
+            <span class="time">7 min<span class="arrow" aria-hidden="true">→</span></span>
+            <p class="desc">Why guardrail hooks belong in the starter template and not on a checklist.</p>
+          </a>
+          <a class="ledger-row" href="blog-post.html">
+            <span class="date"><time datetime="2026-05-03">2026-05-03</time></span>
+            <span class="title"><span>“The agent never saw request X”</span></span>
+            <span class="tags"><span class="tag">debugging</span></span>
+            <span class="time">3 min<span class="arrow" aria-hidden="true">→</span></span>
+            <p class="desc">Usually means X crashed before the log line ran. A short debugging note.</p>
+          </a>
+        </div>
+        <a class="link more" href="#">All posts <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="sec grid" id="projects" aria-labelledby="cleared">
+      <header class="col-label sec-label">
+        <p class="mono idx">02 / Projects</p>
+        <h2 id="cleared">Cleared for Release</h2>
+        <p class="mono aside">NDA-filtered</p>
+      </header>
+      <div class="col-body">
+        <p class="sec-intro">Work I can talk about. The rest is under NDA, which is a compliment to the work.</p>
+        <div class="cleared">
+          <article class="entry">
+            <p class="mono label"><span>Platform · current</span><span>2026</span></p>
+            <h3>Shared infrastructure for an agents platform</h3>
+            <p>Versioned infrastructure-as-code module families, on-demand environments with a TTL, one repo per agent. The plan from proof-of-concept to multi-team production.</p>
+            <ul class="tags"><li><a class="tag" href="#">aws</a></li><li><a class="tag" href="#">opentofu</a></li><li><a class="tag" href="#">agents</a></li></ul>
+          </article>
+          <article class="entry">
+            <p class="mono label"><span>Payments</span><span>2023</span></p>
+            <h3>Live payment-processor migration to Stripe</h3>
+            <p>Built the payments service, then moved thousands of live recurring subscribers with dry-run and reconcile tooling. Final reconciliation: zero failures.</p>
+            <ul class="tags"><li><a class="tag" href="#">stripe</a></li><li><a class="tag" href="#">migrations</a></li><li><a class="tag" href="#">typescript</a></li></ul>
+          </article>
+          <article class="entry">
+            <p class="mono label"><span>Security · enablement</span><span>2025</span></p>
+            <h3>The scanner that turned “no” into self-serve</h3>
+            <p>Scanner, sanitizer, secret detection and a CI-gated publish path so non-engineers could use AI design tools for customer email. The control that let us say yes.</p>
+            <ul class="tags"><li><a class="tag" href="#">security</a></li><li><a class="tag" href="#">ci-cd</a></li><li><a class="tag" href="#">enablement</a></li></ul>
+          </article>
+        </div>
+
+        <article class="album" data-embed-host aria-labelledby="album-title">
+          <button class="cover" data-embed="https://open.spotify.com/embed/album/4uDZESDQhmIwc47G8Qesko?utm_source=generator&theme=0" data-title="Spotify album player" aria-label="Play the album on Spotify">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div>
+            <p class="mono">Side project · music</p>
+            <h3 id="album-title">I also make lo-fi. This is the album.</h3>
+            <p>Made at night, mostly. Click to load the player; the <a class="link" href="https://open.spotify.com/artist/4nea0DllTPwOWq3lWNZE8Q">artist page</a> has the rest.</p>
+          </div>
+          <div class="meta mono" aria-hidden="true"><span>Album</span><span>Spotify</span></div>
+        </article>
+
+        <a class="link more" href="#">More projects <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="sec grid now" aria-labelledby="now">
+      <header class="col-label sec-label">
+        <p class="mono idx">03 / Now</p>
+        <h2 id="now">Now</h2>
+      </header>
+      <div class="col-body">
+        <dl class="kv">
+          <div><dt>Building</dt><dd class="live">agents platform</dd></div>
+          <div><dt>Listening</dt><dd>lo-fi, obviously</dd></div>
+          <div><dt>Flying</dt><dd>PPL in progress</dd></div>
+          <div><dt>Growing</dt><dd>tomatoes, badly</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container grid" id="contact">
+    <div class="col-label">
+      <p class="mono">04 / Contact</p>
+    </div>
+    <div class="col-body">
+      <p class="lead">Recruiting, a question about a post, or a soccer take. Email works best.</p>
+      <a class="big link" href="mailto:hello@nnajiabraham.com">hello@nnajiabraham.com</a>
+      <ul class="socials">
+        <li><a href="https://www.github.com/nnajiabraham">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/nnajiabraham">LinkedIn</a></li>
+        <li><a href="https://www.medium.com/@nnajiabraham">Medium</a></li>
+        <li><a href="https://www.twitter.com/nnajiabraham">Twitter</a></li>
+      </ul>
+      <div class="footer-base">
+        <p class="status"><span class="dot" aria-hidden="true"></span><span class="k">status:</span> <span class="cycle" data-items="building an agents platform|listening to lo-fi|flying: PPL in progress|watching the F1 midfield">building an agents platform</span></p>
+        <small>© 2026 Abraham Nnaji · Red Hat Display / Text / Mono · no tracking</small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
