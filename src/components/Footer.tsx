@@ -1,40 +1,4 @@
-import { useEffect, useState } from 'react'
 import { site, socials } from '@/content/site'
-
-const CYCLE_MS = 6000
-const FADE_MS = 300
-
-/** Footer status line (M10): the item cycles every 6 s with a short crossfade. Static under reduced motion. */
-function StatusLine() {
-  const { prefix, items } = site.footer.status
-  const [index, setIndex] = useState(0)
-  const [fading, setFading] = useState(false)
-
-  useEffect(() => {
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let fade = 0
-    const timer = window.setInterval(() => {
-      if (motion.matches || document.hidden) return
-      setFading(true)
-      fade = window.setTimeout(() => {
-        setIndex((i) => (i + 1) % items.length)
-        setFading(false)
-      }, FADE_MS)
-    }, CYCLE_MS)
-    return () => {
-      window.clearInterval(timer)
-      window.clearTimeout(fade)
-    }
-  }, [items.length])
-
-  return (
-    <p className="status">
-      <span className="dot" aria-hidden="true" />
-      <span className="k">{prefix}</span>{' '}
-      <span className={fading ? 'cycle is-fading' : 'cycle'}>{items[index]}</span>
-    </p>
-  )
-}
 
 export function Footer({ widthClass, showContact }: { widthClass: string; showContact: boolean }) {
   return (
@@ -60,7 +24,6 @@ export function Footer({ widthClass, showContact }: { widthClass: string; showCo
         </li>
       </ul>
       <div className="footer-base">
-        <StatusLine />
         <small>{site.footer.copyright}</small>
       </div>
     </footer>

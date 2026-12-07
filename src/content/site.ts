@@ -42,17 +42,7 @@ export const site = {
   rss: { label: 'RSS', url: '/rss.xml' },
   footer: {
     lead: 'Recruiting, a question about a post, or a soccer take. Email works best.',
-    status: {
-      prefix: 'status:',
-      items: [
-        'building the agents platform',
-        'making lo-fi',
-        'flying: PPL in progress',
-        'out in the garden',
-        'watching soccer and F1',
-      ],
-    },
-    copyright: '© 2026 Abraham Nnaji · BC, Canada · no tracking',
+    copyright: '© 2026 Abraham Nnaji · BC, Canada',
   },
   ui: { copy: 'Copy', copied: 'Copied' },
 } as const
@@ -129,18 +119,8 @@ export const about = {
   work: {
     heading: 'Work',
     paragraphs: [
-      "I'm a Senior Software Engineer currently building engineering platforms that power production agents and improve developer workflows. Most days that means versioned cloud modules, shipping stacks with prompt promotion and eval gates, and guardrails wired into starter templates so authors do not have to remember them.",
+      "I'm a Senior Software Engineer currently building engineering platforms that power production agents and improve developer workflows. In practice that means reusable cloud infrastructure, an automated path from code to production that tests an agent's answers before every release, and safety checks built into the starter template so every new agent has them from day one.",
       'Before agents, I spent several years building a developer platform for a multi-tenant product: storage isolation so partner brands could run on shared infrastructure, a live payments migration with no safe failure mode, a pricing service locked down to a single write funnel, and a typed design system that held together through a rebrand. I led technical designs and small teams on several of those launches, and release-managed more repositories than I care to count.',
-    ],
-  },
-  how: {
-    heading: 'How I work',
-    items: [
-      { title: 'Reversible first steps.', body: 'An interim architecture with a stated migration path beats an end-state build I cannot justify yet.' },
-      { title: 'Divergence is not a defect.', body: 'In review, I separate deliberate trade-offs from bugs and verify high-severity findings in the source myself.' },
-      { title: 'Enablement over gatekeeping.', body: 'The best control is the one that lets a team say yes.' },
-      { title: 'Honest about noise.', body: 'If a gain sits within run-to-run variance, I say so and wait for a larger sample.' },
-      { title: 'Leave the map better than you found it.', body: 'Cold takeovers and tricky incidents get written up for whoever lands there next.' },
     ],
   },
   outside: {
@@ -173,9 +153,6 @@ export const about = {
           caption: 'Grid walk · Canadian Grand Prix, Montreal',
         },
         body: 'I watch a lot of soccer and Formula 1, and I have strong opinions about the midfield. Every so often I go to a rave with friends and come back with fewer opinions.',
-      },
-      {
-        body: "I'm a bit private online. This site covers what I want to share; the rest is for people who ask over coffee.",
       },
     ],
   },
@@ -216,7 +193,7 @@ export const contact = {
   eyebrow: 'Contact',
   heading: 'Say hello',
   intro: 'Recruiting, a question about a post, or a soccer take. Email works best.',
-  note: 'Based in BC, Canada. No contact form, just a direct inbox.',
+  note: 'Based in BC, Canada.',
   socialsHeading: 'Elsewhere',
 } as const
 
