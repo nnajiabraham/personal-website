@@ -76,13 +76,13 @@ export const resume = {
   ],
   certificationsHeading: 'Certifications',
   certifications: [
+    { name: 'AWS Certified Developer, Associate', date: 'May 2021' },
     { name: 'AWS Certified Solutions Architect, Professional', date: 'May 2020' },
     { name: 'AWS Certified Solutions Architect, Associate', date: 'Apr 2020' },
-    { name: 'AWS Certified Developer, Associate', date: 'May 2021' },
   ],
   educationHeading: 'Education',
   education: [
-    { school: 'University of Manitoba', program: 'Computer Science', period: '2014 to 2016' },
     { school: 'Manitoba Institute of Trades and Technology', program: 'Power Engineering', period: '2016 to 2017' },
+    { school: 'University of Manitoba', program: 'Computer Science', period: '2014 to 2016' },
   ],
 } as const

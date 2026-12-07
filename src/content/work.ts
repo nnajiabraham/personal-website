@@ -13,28 +13,28 @@ export const work: WorkEntry[] = [
     id: 'agents-platform',
     title: 'The platform our production agents run on',
     summary:
-      'I designed and built the platform we ship production agents on: infrastructure as code, on-demand environments, CI/CD, evals, and tracing with Langfuse. A new agent now starts from a template with all of that wired in, so teams get to production much faster.',
+      'I designed and built the platform we ship production agents on: infrastructure as code, on-demand environments, CI/CD, evals, and monitoring with Langfuse. A new agent now starts from a template with all of that wired in, so teams get to production much faster.',
     meta: ['current', 'platform'],
   },
   {
     id: 'code-fix-agent',
     title: 'An agent that fixes code-quality issues',
     summary:
-      'Our first production agent. It picks up open static-analysis issues, reads the code through MCP tools, and either opens a fix PR or hands the issue to a person.',
+      'I built our first production agent. It picks up open static-analysis issues, reads the code through MCP tools, and either opens a fix PR or hands the issue to a person.',
     meta: ['agent', 'mcp'],
   },
   {
     id: 'classifier-agent',
-    title: 'An agent that codes free-text answers',
+    title: 'An agent that classifies free-text answers',
     summary:
-      'It maps free-text answers to a strict, regulated code set. It retrieves candidate codes first and can only pick from those, so every answer can be traced and checked.',
+      'I built an agent that maps free-text answers to a strict, regulated code set. It pulls candidate codes first and can only pick from those, so every answer can be traced and checked.',
     meta: ['agent', 'rag'],
   },
   {
     id: 'payments',
     title: 'Moving live payments to Stripe',
     summary:
-      'I was lead engineer on a new payments service built on Stripe, and on moving every existing subscriber onto it with no downtime. It now runs recurring premium payments for every brand on our multi-tenant platform.',
+      'I was lead engineer designing and building a new Stripe payments service, and moving every existing subscriber onto it with no downtime. It scaled to run recurring premium payments for every brand on our multi-tenant platform.',
     meta: ['payments', 'lead'],
   },
   {

@@ -565,6 +565,10 @@ figure[data-rehype-pretty-code-figure] > figcaption { display: none; }
   .page-head h1 { font-size: 20pt; }
   .page-head .lede { font-size: 10.5pt; margin: 4pt 0 0; }
   .print-only { display: block; margin: 4pt 0 0; font-size: 9pt; color: var(--color-ink-2); }
+  .print-only a { color: inherit; text-decoration: none; }
+  .page-head > .mono { display: none; }
+  /* Short sections move whole to the next page instead of leaving a heading behind. Experience is too long to fit, so it still breaks. */
+  .about-sec { break-inside: avoid; }
   .about-sec { margin-top: 12pt; }
   .about-sec > h2 { font-size: 12pt; padding-top: 4pt; margin-bottom: 6pt; }
   .project { padding-block: 6pt; }

@@ -144,10 +144,14 @@ export function Finder({ entries }: { entries: IndexEntry[] }) {
       ),
     [entries, kind, tokens],
   )
-  const isVisible = (id: string | null) =>
-    id !== null && visible.some((entry) => entry.id === id) ? id : null
+  // Work rows have nothing to open, so selection and keyboard movement skip them.
+  const selectable = useMemo(
+    () => visible.filter((entry) => entry.group !== 'work').map((entry) => entry.id),
+    [visible],
+  )
+  const isSelectable = (id: string | null) => (id !== null && selectable.includes(id) ? id : null)
   const selected =
-    isVisible(hovered) ?? isVisible(focused) ?? (tokens.length ? (visible[0]?.id ?? null) : null)
+    isSelectable(hovered) ?? isSelectable(focused) ?? (tokens.length ? (selectable[0] ?? null) : null)
 
   useSelectionBars(listRef, selected)
 
@@ -193,8 +197,7 @@ export function Finder({ entries }: { entries: IndexEntry[] }) {
       if (e.metaKey || e.ctrlKey || e.altKey) return
       const target = e.target as HTMLElement
       const input = inputRef.current
-      // Work rows have nothing to open, so keyboard movement skips them.
-      const stops = visible.map((entry) => entry.id).filter((id) => primaryOf(id))
+      const stops = selectable
       if (target === input) {
         if (e.key === 'ArrowDown') {
           e.preventDefault()
@@ -232,7 +235,7 @@ export function Finder({ entries }: { entries: IndexEntry[] }) {
       document.removeEventListener('keydown', onKeyDown)
       window.clearTimeout(release)
     }
-  }, [visible, selected, query])
+  }, [selectable, selected, query])
 
   const entryIdOf = (target: EventTarget | null) =>
     (target as HTMLElement | null)?.closest?.<HTMLElement>('[data-entry]')?.dataset.entry ?? null

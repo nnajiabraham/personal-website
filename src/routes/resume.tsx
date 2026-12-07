@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { Fragment } from 'react'
 import { resume } from '@/content/resume'
 import { SITE_URL, site, socials } from '@/content/site'
 import { pageHead } from '@/lib/seo'
@@ -8,9 +9,16 @@ export const Route = createFileRoute('/resume')({
   component: ResumePage,
 })
 
-const printLinks = socials
-  .filter((social) => social.id === 'linkedin' || social.id === 'github')
-  .map((social) => social.url.replace('https://', '').replace('www.', ''))
+const bare = (url: string) => url.replace('https://', '').replace('www.', '')
+
+/** Contact line for the printed PDF, where the nav and footer are hidden. */
+const printContacts = [
+  { label: bare(SITE_URL), href: SITE_URL },
+  { label: site.email, href: `mailto:${site.email}` },
+  ...socials
+    .filter((social) => social.id === 'linkedin' || social.id === 'github')
+    .map((social) => ({ label: bare(social.url), href: social.url })),
+]
 
 function ResumePage() {
   return (
@@ -20,7 +28,12 @@ function ResumePage() {
         <h1>{site.name}</h1>
         <p className="lede">{resume.intro}</p>
         <p className="print-only">
-          {[SITE_URL.replace('https://', ''), site.email, ...printLinks].join(' · ')}
+          {printContacts.map((contact, i) => (
+            <Fragment key={contact.href}>
+              {i > 0 && ' · '}
+              <a href={contact.href}>{contact.label}</a>
+            </Fragment>
+          ))}
         </p>
         <div className="actions">
           <a className="btn btn-ink" href={resume.pdf.href} download>
