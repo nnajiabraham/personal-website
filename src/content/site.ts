@@ -70,7 +70,7 @@ export const home = {
     eyebrow: { role: 'Senior Software Engineer', location: 'BC, Canada' },
     name: 'Abraham Nnaji',
     role: "Hey, I've built software for insurance, life sciences, workplace giving, and food delivery since 2018.",
-    body: "Mostly the fun app and infrastructure kind: cloud infra, multi-tenant PaaS, payments, design systems, and lately AI agents. Off the clock I make lo-fi, garden, watch too much soccer and F1, and I'm still learning to fly. The plane kind.",
+    body: "I work on apps and the infrastructure under them: cloud infra, multi-tenant PaaS, payments, design systems, and lately AI agents. Off the clock I make lo-fi, watch too much soccer and F1, do some gardening (both types), and I'm still learning to fly a plane.",
     ctaPrimary: { label: 'Email me', href: `mailto:${EMAIL}` },
     ctaSecondary: { label: 'Resume', to: '/resume/' },
     photoAlt: headshotAlt,
