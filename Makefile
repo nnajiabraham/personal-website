@@ -1,7 +1,7 @@
 # Thin wrappers around pnpm. `corepack enable` once, or replace PNPM with `npx -y pnpm@12`.
 PNPM ?= pnpm
 
-.PHONY: install dev build preview lint check validate-content new-post deploy-status audit audit-size audit-axe audit-lighthouse
+.PHONY: install dev build preview lint check validate-content new-post deploy-status audit audit-size audit-axe audit-lighthouse resume-pdf
 
 install:
 	$(PNPM) install --frozen-lockfile
@@ -39,6 +39,10 @@ audit-axe:
 
 audit-lighthouse:
 	$(PNPM) audit:lighthouse
+
+# Reprint public/abraham-nnaji-resume.pdf from /resume/ after editing src/content/resume.ts. Needs Chrome.
+resume-pdf:
+	PNPM="$(PNPM)" scripts/resume-pdf.sh
 
 # make new-post TEMPLATE=article SLUG=my-post
 new-post:

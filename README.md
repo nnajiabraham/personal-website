@@ -17,6 +17,7 @@ Personal site of Abraham Nnaji: writing, work, resume and contact. Built with Ta
 | `make preview` | Serve the build locally |
 | `make lint` | ESLint |
 | `make check` | Lint, typecheck, validate content, build, and the em dash check |
+| `make resume-pdf` | Reprint the resume PDF from `/resume/` after editing `src/content/resume.ts`. Needs Chrome |
 | `make audit` | Size, axe and Lighthouse audits against the current build. Run `make check` first |
 | `make validate-content` | Validate every post, template and fixture |
 | `make new-post TEMPLATE=article SLUG=my-post` | Create a draft post. Templates: `article`, `note` |

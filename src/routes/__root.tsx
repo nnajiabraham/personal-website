@@ -50,10 +50,6 @@ function Document({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
-        {/* Marks the document as scripted before first paint, so no-JS visitors keep work panels open. */}
-        <script
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
-        />
       </head>
       <body>
         {children}
