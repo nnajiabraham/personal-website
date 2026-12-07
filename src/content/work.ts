@@ -25,10 +25,10 @@ export const work: WorkEntry[] = [
   },
   {
     id: 'classifier-agent',
-    title: 'An agent that classifies free-text answers',
+    title: 'An underwriting agent for complex life insurance cases',
     summary:
-      'I built an agent that maps free-text answers to a strict, regulated code set. It pulls candidate codes first and can only pick from those, so every answer can be traced and checked.',
-    meta: ['agent', 'rag'],
+      "I built the agent in our underwriting AI copilot that turns an applicant's health history, written in their own words, into the industry-standard codes underwriters work from. That used to be slow, manual work. The agent only picks codes it pulled from the official codebook, so every suggestion can be traced, and the underwriter still makes the call.",
+    meta: ['underwriting', 'rag'],
   },
   {
     id: 'payments',

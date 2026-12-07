@@ -84,8 +84,8 @@ export const home = {
     kind: { work: 'work', post: 'post', external: 'external', note: 'note', talk: 'talk', music: 'music' },
     /** How many recent posts join the external entries on Home. */
     recentPosts: 3,
-    /** Row order on Home. Each slot takes the next entry of that group; leftovers follow. */
-    order: ['writing', 'work', 'work', 'work', 'writing', 'music', 'work', 'writing', 'work', 'writing', 'work'],
+    /** Row order on Home, roughly newest first: the older Medium posts come after all the work. Each slot takes the next entry of that group; leftovers follow. */
+    order: ['writing', 'work', 'work', 'work', 'work', 'music', 'work', 'work', 'writing', 'writing', 'writing'],
     music: {
       title: 'I also make lo-fi. This is the album.',
       description: {
