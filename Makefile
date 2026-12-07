@@ -1,7 +1,7 @@
 # Thin wrappers around pnpm. `corepack enable` once, or replace PNPM with `npx -y pnpm@12`.
 PNPM ?= pnpm
 
-.PHONY: install dev build preview lint check validate-content new-post deploy-status
+.PHONY: install dev build preview lint check validate-content new-post deploy-status audit audit-size audit-axe audit-lighthouse
 
 install:
 	$(PNPM) install --frozen-lockfile
@@ -27,6 +27,18 @@ check: lint
 
 validate-content:
 	$(PNPM) validate-content
+
+# Run against an existing build in dist/client. `make check` builds it.
+audit: audit-size audit-axe audit-lighthouse
+
+audit-size:
+	$(PNPM) audit:size
+
+audit-axe:
+	$(PNPM) audit:axe
+
+audit-lighthouse:
+	$(PNPM) audit:lighthouse
 
 # make new-post TEMPLATE=article SLUG=my-post
 new-post:

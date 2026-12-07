@@ -26,3 +26,4 @@ dist-ssr
 # build and tooling output
 .netlify
 .tanstack
+.lighthouseci
