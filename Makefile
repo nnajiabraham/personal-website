@@ -23,7 +23,7 @@ check: lint
 	$(PNPM) typecheck
 	$(PNPM) validate-content
 	$(PNPM) build
-	@! grep -rn "$$(printf '\342\200\224')" src content dist/client || (echo "em dash found in rendered copy" && exit 1)
+	@! grep -rnI "$$(printf '\342\200\224')" src content dist/client || (echo "em dash found in rendered copy" && exit 1)
 
 validate-content:
 	$(PNPM) validate-content
