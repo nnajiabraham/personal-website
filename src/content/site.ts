@@ -95,10 +95,6 @@ export const home = {
       search: 'lo-fi lofi album spotify youtube music side project',
     },
     empty: { prefix: 'Nothing matches that. Try', suggestions: ['agents', 'stripe', 'lo-fi'] },
-    footnote: {
-      stamp: 'Cleared for release',
-      text: 'Work I can talk about. The rest is under NDA, which is a compliment to the work.',
-    },
     moreWork: { label: 'Resume', to: '/resume/' },
     moreWriting: { label: 'All writing', to: '/blog/' },
   },

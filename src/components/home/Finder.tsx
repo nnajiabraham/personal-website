@@ -399,8 +399,6 @@ export function Finder({ entries }: { entries: IndexEntry[] }) {
       </div>
 
       <p className="footnote">
-        <span className="stamp">{copy.footnote.stamp}</span>
-        <span>{copy.footnote.text}</span>
         <span className="more">
           <Link className="link" to={copy.moreWork.to}>
             {copy.moreWork.label}
