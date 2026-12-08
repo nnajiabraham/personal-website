@@ -261,7 +261,7 @@ export function contentIndex(): Plugin {
   }
 }
 
-export const STATIC_PATHS = ['/', '/about', '/blog', '/projects', '/resume', '/contact']
+export const STATIC_PATHS = ['/', '/about', '/blog', '/resume', '/contact']
 export const FEED_PATHS = ['/rss.xml', '/sitemap.xml', '/robots.txt', '/llms.txt']
 
 /** Every URL the build must emit, from the same scan the index uses. */

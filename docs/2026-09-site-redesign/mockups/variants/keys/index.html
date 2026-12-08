@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abraham Nnaji · Senior Software Engineer, developer platforms and AI agents infrastructure</title>
+  <meta name="description" content="Platform engineer. Now: agents infrastructure. Before: multi-tenant PaaS, payments, AWS.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas class="dots" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="Abraham Nnaji, home">
+        <svg class="monogram" viewBox="0 0 30 26" aria-hidden="true"><path d="M1.5 20 L7.5 2 L13.5 20 M4 13 L11 13 M17 20 L17 2 L28 20 L28 2"/><path class="rule" d="M1 24.5 L29 24.5"/></svg>
+        <span>Abraham Nnaji</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog-post.html">Blog</a></li>
+          <li><a href="#work">Projects</a></li>
+          <li><a href="#">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li aria-hidden="true" class="indicator"></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap sheet hero" aria-labelledby="name">
+      <div class="hero-text">
+        <div class="eyebrow">
+          <img class="thumb" src="../../assets/headshot-bw.jpg" alt="" width="56" height="56">
+          <p class="mono">Senior Software Engineer<span class="sep"> · </span><span class="nw">BC, Canada</span></p>
+        </div>
+        <h1 id="name">Abraham Nnaji</h1>
+        <p class="role">I build developer platforms. Lately that means the infrastructure teams use to ship AI agents safely.</p>
+        <p class="intro">Currently building the platform an organisation deploys its agents on: infrastructure modules, a shipping stack with eval gates, and the tracing that tells you why the bill went up. Before that: a multi-tenant PaaS for partner integrations, a live payments migration, and a lot of AWS.</p>
+        <div class="actions">
+          <a class="btn btn-ink" href="mailto:hello@nnajiabraham.com"><span>Email me</span></a>
+          <a class="btn btn-ghost" href="#"><span>Resume (PDF)</span></a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="../../assets/headshot-bw.jpg" alt="Abraham smiling and looking slightly off camera, black and white portrait" width="144" height="192">
+      </div>
+      <dl class="facts" aria-label="At a glance">
+        <div><dt>Role</dt><dd>Senior Software Engineer</dd></div>
+        <div><dt>Now</dt><dd><span class="live" aria-hidden="true"></span>Agents platform infrastructure</dd></div>
+        <div><dt>Before</dt><dd>Multi-tenant PaaS, payments, AWS</dd></div>
+        <div><dt>Base</dt><dd>BC, Canada</dd></div>
+        <div><dt>Off duty</dt><dd>Lo-fi, Arduino, garden, student pilot</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap sheet index" id="index" aria-labelledby="index-title">
+      <h2 id="index-title" class="sr-only">Writing, work and music</h2>
+
+      <div class="finder">
+        <div class="field">
+          <svg class="field-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 L17 17"/></svg>
+          <label class="sr-only" for="q">Filter writing, work and music</label>
+          <input id="q" type="search" placeholder="Filter writing, work, music…" autocomplete="off" spellcheck="false" aria-controls="entries" aria-describedby="count keys-legend">
+          <span class="count mono" id="count" aria-live="polite">8 entries</span>
+          <kbd class="hint" aria-hidden="true"><span class="k-slash">/</span><span class="k-esc">esc</span></kbd>
+        </div>
+        <div class="bar">
+          <div class="chips" role="group" aria-label="Show">
+            <button type="button" class="chip" data-kind="all" aria-pressed="true">All <span class="n">8</span></button>
+            <button type="button" class="chip" data-kind="writing" aria-pressed="false">Writing <span class="n">4</span></button>
+            <button type="button" class="chip" data-kind="work" aria-pressed="false">Work <span class="n">3</span></button>
+            <button type="button" class="chip" data-kind="music" aria-pressed="false">Music <span class="n">1</span></button>
+          </div>
+          <p class="legend" id="keys-legend">
+            <span><kbd data-k="/">/</kbd> filter</span>
+            <span><kbd data-k="ArrowUp" aria-label="Up arrow">↑</kbd><kbd data-k="ArrowDown" aria-label="Down arrow">↓</kbd> or <kbd data-k="j">j</kbd><kbd data-k="k">k</kbd> move</span>
+            <span><kbd data-k="Enter" aria-label="Enter">↵</kbd> open</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="list">
+        <span class="sel-bg" aria-hidden="true"></span>
+        <span class="sel-bar" aria-hidden="true"></span>
+        <ul class="entries" id="entries">
+          <li class="entry" data-group="work" data-search="aws opentofu agents platform infrastructure iac">
+            <button class="row" type="button" aria-expanded="false" aria-controls="w-agents">
+              <span class="kind">work</span>
+              <span class="main"><span class="t" data-hl>Shared infrastructure for an agents platform</span><span class="d" data-hl>Versioned infrastructure-as-code module families, on-demand environments with a TTL, one repo per agent.</span></span>
+              <span class="meta"><span>2026</span><span>current</span></span>
+              <svg class="glyph plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3 V13 M3 8 H13"/></svg>
+            </button>
+            <div class="panel" id="w-agents"><div>
+              <dl class="pwo">
+                <div><dt>Problem</dt><dd>Teams needed one platform layer to deploy their agents onto, instead of each team assembling its own.</dd></div>
+                <div><dt>What I did</dt><dd>Designed and built it: versioned module families for runtimes, gateways, invokers, memory, networking and managed Postgres; on-demand environments with a TTL; a one-repo-per-agent model.</dd></div>
+                <div><dt>Outcome</dt><dd>The layer teams deploy agents onto, with a written multi-milestone plan from proof-of-concept to multi-team production.</dd></div>
+              </dl>
+              <ul class="tags"><li class="tag" data-hl>aws</li><li class="tag" data-hl>opentofu</li><li class="tag" data-hl>agents</li></ul>
+            </div></div>
+          </li>
+
+          <li class="entry" data-group="writing" data-search="agents evals article ci-cd">
+            <a class="row" href="blog-post.html">
+              <span class="kind">post</span>
+              <span class="main"><span class="t" data-hl>Prompt promotion is a release, not a deploy</span><span class="d" data-hl>Pins, eval gates, and letting approvers review a diff without production access.</span></span>
+              <span class="meta"><time datetime="2026-08-30">2026-08-30</time><span>9 min</span></span>
+              <svg class="glyph arrow-g" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12"/></svg>
+            </a>
+          </li>
+
+          <li class="entry" data-group="writing" data-search="agents devx guardrails templates">
+            <a class="row" href="blog-post.html">
+              <span class="kind">post</span>
+              <span class="main"><span class="t" data-hl>Safety rails by default in agent scaffolds</span><span class="d" data-hl>Why guardrail hooks belong in the starter template and not on a checklist.</span></span>
+              <span class="meta"><time datetime="2026-07-12">2026-07-12</time><span>7 min</span></span>
+              <svg class="glyph arrow-g" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12"/></svg>
+            </a>
+          </li>
+
+          <li class="entry entry--music" data-group="music" data-search="lo-fi lofi album spotify music side project" data-embed-host>
+            <div class="row row--music">
+              <span class="kind">music <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+              <span class="main">
+                <span class="t" data-hl>I also make lo-fi. This is the album.</span>
+                <span class="d">Made at night, mostly. Click to load the player; the <a class="link" href="https://open.spotify.com/artist/4nea0DllTPwOWq3lWNZE8Q">artist page</a> has the rest.</span>
+                <!-- placeholder: confirm with owner -->
+                <span class="credits">Written · produced · mixed at home</span>
+              </span>
+              <button class="cover" type="button" data-embed="https://open.spotify.com/embed/album/4uDZESDQhmIwc47G8Qesko?utm_source=generator&amp;theme=0" data-title="Spotify album player" aria-label="Play the album on Spotify">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+          </li>
+
+          <li class="entry" data-group="writing" data-search="debugging note logs">
+            <a class="row" href="blog-post.html">
+              <span class="kind">note</span>
+              <span class="main"><span class="t" data-hl>“The agent never saw request X”</span><span class="d" data-hl>Usually means X crashed before the log line ran. A short debugging note.</span></span>
+              <span class="meta"><time datetime="2026-05-03">2026-05-03</time><span>3 min</span></span>
+              <svg class="glyph arrow-g" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12"/></svg>
+            </a>
+          </li>
+
+          <li class="entry" data-group="work" data-search="security ci-cd enablement email scanner">
+            <button class="row" type="button" aria-expanded="false" aria-controls="w-scanner">
+              <span class="kind">work</span>
+              <span class="main"><span class="t" data-hl>The scanner that turned “no” into self-serve</span><span class="d" data-hl>Scanner, sanitizer, secret detection and a CI-gated publish path so non-engineers could use AI design tools for customer email.</span></span>
+              <span class="meta"><span>2025</span><span>security</span></span>
+              <svg class="glyph plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3 V13 M3 8 H13"/></svg>
+            </button>
+            <div class="panel" id="w-scanner"><div>
+              <dl class="pwo">
+                <div><dt>Problem</dt><dd>Non-engineering teams wanted AI design tools for customer-facing email modules, and the safe answer was no.</dd></div>
+                <div><dt>What I did</dt><dd>Built a scanner, sanitizer and secret detector, and put them in front of a CI-gated publish path.</dd></div>
+                <div><dt>Outcome</dt><dd>Self-serve publishing for non-engineers, later extended across tenants. The control that let us say yes.</dd></div>
+              </dl>
+              <ul class="tags"><li class="tag" data-hl>security</li><li class="tag" data-hl>ci-cd</li><li class="tag" data-hl>enablement</li></ul>
+            </div></div>
+          </li>
+
+          <li class="entry" data-group="writing" data-search="talk video youtube agents evals">
+            <a class="row" href="blog-post.html#talk">
+              <span class="kind">talk</span>
+              <span class="main"><span class="t" data-hl>Prompt promotion, the talk version</span><span class="d" data-hl>Twenty minutes for an internal learning session, lightly redacted.</span></span>
+              <span class="meta"><span>2026</span><span>21:04</span></span>
+              <svg class="glyph arrow-g" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12"/></svg>
+            </a>
+          </li>
+
+          <li class="entry" data-group="work" data-search="stripe payments migrations typescript subscriptions">
+            <button class="row" type="button" aria-expanded="false" aria-controls="w-stripe">
+              <span class="kind">work</span>
+              <span class="main"><span class="t" data-hl>Live payment-processor migration to Stripe</span><span class="d" data-hl>Built the payments service, then moved thousands of live recurring subscribers with dry-run and reconcile tooling.</span></span>
+              <span class="meta"><span>2023</span><span>payments</span></span>
+              <svg class="glyph plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3 V13 M3 8 H13"/></svg>
+            </button>
+            <div class="panel" id="w-stripe"><div>
+              <dl class="pwo">
+                <div><dt>Problem</dt><dd>Thousands of live recurring subscribers on the previous processor, and no safe failure mode for moving them.</dd></div>
+                <div><dt>What I did</dt><dd>Architected and mostly built the payments service (subscriptions, webhooks, customer portal), then the dry-run and reconcile tooling, with CRM sync for support.</dd></div>
+                <div><dt>Outcome</dt><dd>Final reconciliation: zero failed migrations.</dd></div>
+              </dl>
+              <ul class="tags"><li class="tag" data-hl>stripe</li><li class="tag" data-hl>migrations</li><li class="tag" data-hl>typescript</li></ul>
+            </div></div>
+          </li>
+        </ul>
+        <p class="empty" hidden>Nothing matches that. Try <button type="button" class="try">agents</button>, <button type="button" class="try">stripe</button> or <button type="button" class="try">lo-fi</button>.</p>
+      </div>
+
+      <p class="footnote"><span class="stamp">Cleared for release</span><span>Work I can talk about. The rest is under NDA, which is a compliment to the work.</span></p>
+    </section>
+  </main>
+
+  <footer class="wrap sheet footer" id="contact">
+    <p class="lead">Recruiting, a question about a post, or a soccer take. Email works best.</p>
+    <a class="big link" href="mailto:hello@nnajiabraham.com">hello@nnajiabraham.com</a>
+    <ul class="socials">
+      <li><a href="https://www.github.com/nnajiabraham">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/nnajiabraham">LinkedIn</a></li>
+      <li><a href="https://www.medium.com/@nnajiabraham">Medium</a></li>
+      <li><a href="https://www.twitter.com/nnajiabraham">Twitter</a></li>
+    </ul>
+    <div class="footer-base">
+      <p class="status"><span class="dot" aria-hidden="true"></span><span class="k">status:</span> <span class="cycle" data-items="building an agents platform|listening to lo-fi|flying: PPL in progress|growing tomatoes, badly|watching the F1 midfield">building an agents platform</span></p>
+      <small>© 2026 Abraham Nnaji · no tracking</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

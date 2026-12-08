@@ -46,7 +46,7 @@ export function WritingRow({
   return (
     <Link
       className={post.cover ? 'row row--thumb' : 'row'}
-      to="/blog/$slug"
+      to="/blog/$slug/"
       params={{ slug: post.slug }}
     >
       <span className="kind">{post.template === 'note' ? kind.note : kind.post}</span>

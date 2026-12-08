@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abraham Nnaji · Senior Software Engineer, developer platforms and AI agents infrastructure</title>
+  <meta name="description" content="Platform engineer. Now: agents infrastructure. Before: multi-tenant PaaS, payments, AWS.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Abraham Nnaji, home">
+        <svg class="monogram" viewBox="0 0 30 26" aria-hidden="true"><path d="M1.5 20 L7.5 2 L13.5 20 M4 13 L11 13 M17 20 L17 2 L28 20 L28 2"/><path class="rule" d="M1 24.5 L29 24.5"/></svg>
+        <span>Abraham Nnaji</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog-post.html">Blog</a></li>
+          <li><a href="#index">Projects</a></li>
+          <li><a href="#">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li aria-hidden="true" class="indicator"></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-grid">
+        <div class="hero-photo">
+          <img src="../../assets/headshot-bw.jpg" alt="Abraham smiling and looking slightly off camera, black and white portrait" width="160" height="213">
+        </div>
+        <div class="hero-body">
+          <div class="eyebrow">
+            <img class="thumb" src="../../assets/headshot-bw.jpg" alt="" width="56" height="56">
+            <p class="mono">Senior Software Engineer</p>
+            <p class="mono">BC, Canada</p>
+          </div>
+          <h1 id="name">Abraham Nnaji</h1>
+          <p class="role">I build developer platforms. Lately that means the infrastructure teams use to ship AI agents safely.</p>
+          <p class="intro">Currently building the platform an organisation deploys its agents on: infrastructure modules, a shipping stack with eval gates, and the tracing that tells you why the bill went up. Before that: a multi-tenant PaaS for partner integrations, a live payments migration, and a lot of AWS.</p>
+          <div class="actions">
+            <a class="btn btn-ink" href="mailto:hello@nnajiabraham.com"><span>Email me</span></a>
+            <a class="btn btn-ghost" href="#"><span>Resume (PDF)</span></a>
+          </div>
+        </div>
+      </div>
+
+      <dl class="facts" aria-label="At a glance">
+        <div><dt>Role</dt><dd>Senior Software Engineer</dd></div>
+        <div><dt>Now</dt><dd class="live">Agents platform infrastructure</dd></div>
+        <div><dt>Before</dt><dd>Multi-tenant PaaS · payments · AWS</dd></div>
+        <div><dt>Base</dt><dd>BC, Canada</dd></div>
+        <div><dt>Off duty</dt><dd>Lo-fi, Arduino, garden, <span class="nw">student pilot</span></dd></div>
+      </dl>
+
+      <div class="wave" aria-hidden="true">
+        <svg viewBox="0 0 1000 72" preserveAspectRatio="none" focusable="false">
+          <path class="wave-line" d="M0 36 L1000 36"/>
+          <circle class="wave-mark" cx="-10" cy="36" r="3"/>
+          <circle class="wave-mark" cx="-10" cy="36" r="3"/>
+          <circle class="wave-mark" cx="-10" cy="36" r="3"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="tracks" id="index" aria-labelledby="index-label">
+      <h2 id="index-label" class="sr-only">Writing, work and music</h2>
+      <div class="tracks-bar">
+        <div class="filters" role="group" aria-label="Show">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="writing" aria-pressed="false">Writing</button>
+          <button type="button" data-filter="work" aria-pressed="false">Work</button>
+          <button type="button" data-filter="music" aria-pressed="false">Music</button>
+        </div>
+        <p class="mono count" aria-live="polite"><span data-count>08</span> entries</p>
+      </div>
+
+      <ol class="tracklist">
+        <li class="track" data-kind="post">
+          <a class="row" href="blog-post.html">
+            <span class="no" aria-hidden="true"><span class="n">01</span><span class="eq"><i></i><i></i><i></i></span></span>
+            <span class="kind">post</span>
+            <span class="main">
+              <span class="title"><span>Prompt promotion is a release, not a deploy</span></span>
+              <span class="desc">Pins, eval gates, and letting approvers review a diff without production access.</span>
+              <span class="meta"><time datetime="2026-08-30">30 Aug 2026</time> · agents · evals</span>
+            </span>
+            <span class="dur">9 min<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+
+        <li class="track track--work" data-kind="work">
+          <button class="row" type="button" aria-expanded="false" aria-controls="notes-1">
+            <span class="no" aria-hidden="true"><span class="n">02</span><span class="eq"><i></i><i></i><i></i></span></span>
+            <span class="kind">work</span>
+            <span class="main">
+              <span class="title"><span>Shared infrastructure for an agents platform</span></span>
+              <span class="desc">Versioned infrastructure-as-code module families, on-demand environments with a TTL, one repo per agent. The plan from proof-of-concept to multi-team production.</span>
+            </span>
+            <span class="dur">2026<span class="toggle" aria-hidden="true"></span></span>
+          </button>
+          <div class="notes" id="notes-1">
+            <div class="notes-inner">
+              <dl class="liner">
+                <div><dt>Problem</dt><dd>Teams needed a platform layer to deploy agents onto, and a path from proof-of-concept to multi-team production.</dd></div>
+                <div><dt>What I did</dt><dd>Designed and built it: infrastructure-as-code module families for runtimes, gateways, invokers, memory, networking and managed Postgres; on-demand environments with a TTL; one repo per agent.</dd></div>
+                <div><dt>Outcome</dt><dd>A multi-milestone plan from proof-of-concept to multi-team production, and the modules to carry it.</dd></div>
+              </dl>
+              <p class="liner-tags"><span class="k">Tags</span><span class="tag">aws</span><span class="tag">opentofu</span><span class="tag">platform</span><span class="tag">agents</span></p>
+            </div>
+          </div>
+        </li>
+
+        <li class="track track--music" data-kind="music" id="album">
+          <div class="album" data-embed-host>
+            <span class="no" aria-hidden="true"><span class="n">03</span><span class="eq"><i></i><i></i><i></i></span></span>
+            <button class="cover" type="button" data-spotify="https://open.spotify.com/embed/album/4uDZESDQhmIwc47G8Qesko?utm_source=generator&amp;theme=0" data-title="Spotify album player" aria-label="Load the album player from Spotify">
+              <span class="ring" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div class="album-body">
+              <p class="kind">music · side project</p>
+              <h3 class="album-title">I also make lo-fi. This is the album.</h3>
+              <p class="album-desc">Made at night, mostly. Click the cover to load the player; the <a class="link" href="https://open.spotify.com/artist/4nea0DllTPwOWq3lWNZE8Q">artist page</a> has the rest.</p>
+              <!-- placeholder: confirm with owner (credits) -->
+              <p class="credits"><span class="k">Credits</span> <span class="nw">written · produced · mixed</span></p>
+            </div>
+            <span class="dur">album</span>
+            <div class="album-player" aria-live="polite"></div>
+          </div>
+        </li>
+
+        <li class="track" data-kind="post">
+          <a class="row" href="blog-post.html">
+            <span class="no" aria-hidden="true"><span class="n">04</span><span class="eq"><i></i><i></i><i></i></span></span>
+            <span class="kind">post</span>
+            <span class="main">
+              <span class="title"><span>Safety rails by default in agent scaffolds</span></span>
+              <span class="desc">Why guardrail hooks belong in the starter template and not on a checklist.</span>
+              <span class="meta"><time datetime="2026-07-12">12 Jul 2026</time> · agents · devx</span>
+            </span>
+            <span class="dur">7 min<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+
+        <li class="track track--work" data-kind="work">
+          <button class="row" type="button" aria-expanded="false" aria-controls="notes-2">
+            <span class="no" aria-hidden="true"><span class="n">05</span><span class="eq"><i></i><i></i><i></i></span></span>
+            <span class="kind">work</span>
+            <span class="main">
+              <span class="title"><span>The scanner that turned “no” into self-serve</span></span>
+              <span class="desc">Scanner, sanitizer, secret detection and a CI-gated publish path so non-engineers could use AI design tools for customer email. The control that let us say yes.</span>
+            </span>
+            <span class="dur">2025<span class="toggle" aria-hidden="true"></span></span>
+          </button>
+          <div class="notes" id="notes-2">
+            <div class="notes-inner">
+              <dl class="liner">
+                <div><dt>Problem</dt><dd>Non-engineering teams wanted AI design tools for customer-facing email modules, and the safe default answer was no.</dd></div>
+                <div><dt>What I did</dt><dd>A scanner, sanitizer and secret detector, with a CI-gated publish path in front of anything customer-facing.</dd></div>
+                <div><dt>Outcome</dt><dd>The control was the thing that let the org say yes. It was later extended across tenants.</dd></div>
+              </dl>
+              <p class="liner-tags"><span class="k">Tags</span><span class="tag">security</span><span class="tag">ci-cd</span><span class="tag">enablement</span></p>
+            </div>
+          </div>
+        </li>
+
+        <li class="track" data-kind="post">
+          <a class="row" href="blog-post.html">
+            <span class="no" aria-hidden="true"><span class="n">06</span><span class="eq"><i></i><i></i><i></i></span></span>
+            <span class="kind">post</span>
+            <span class="main">
+              <span class="title"><span>“The agent never saw request X”</span></span>
+              <span class="desc">Usually means X crashed before the log line ran. A short debugging note.</span>
+              <span class="meta"><time datetime="2026-05-03">3 May 2026</time> · debugging</span>
+            </span>
+            <span class="dur">3 min<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+
+        <li class="track" data-kind="talk">
+          <a class="row" href="blog-post.html#talk">
+            <span class="no" aria-hidden="true"><span class="n">07</span><span class="eq"><i></i><i></i><i></i></span></span>
+            <span class="kind">talk</span>
+            <span class="main">
+              <span class="title"><span>Prompt promotion, the talk version</span></span>
+              <span class="desc">A twenty-minute internal version of the post, lightly redacted.</span>
+            </span>
+            <span class="dur">21:04<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+
+        <li class="track track--work" data-kind="work">
+          <button class="row" type="button" aria-expanded="false" aria-controls="notes-3">
+            <span class="no" aria-hidden="true"><span class="n">08</span><span class="eq"><i></i><i></i><i></i></span></span>
+            <span class="kind">work</span>
+            <span class="main">
+              <span class="title"><span>Live payment-processor migration to Stripe</span></span>
+              <span class="desc">Built the payments service, then moved thousands of live recurring subscribers with dry-run and reconcile tooling. Final reconciliation: zero failures.</span>
+            </span>
+            <span class="dur">2023<span class="toggle" aria-hidden="true"></span></span>
+          </button>
+          <div class="notes" id="notes-3">
+            <div class="notes-inner">
+              <dl class="liner">
+                <div><dt>Problem</dt><dd>Thousands of live recurring subscribers had to move processors, and every one had to keep charging correctly, exactly once.</dd></div>
+                <div><dt>What I did</dt><dd>Architected and mostly built the payments service (subscriptions, webhooks, customer portal), then ran the move with dry-run and reconcile tooling and a CRM sync for support.</dd></div>
+                <div><dt>Outcome</dt><dd>Final reconciliation: zero failed migrations.</dd></div>
+              </dl>
+              <p class="liner-tags"><span class="k">Tags</span><span class="tag">stripe</span><span class="tag">payments</span><span class="tag">migrations</span><span class="tag">typescript</span></p>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="tracks-foot">
+        <p class="liner-note"><span class="cleared">Cleared for release</span> Work I can talk about. The rest is under NDA, which is a compliment to the work.</p>
+        <a class="link more" href="#">All posts <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container" id="contact">
+    <p class="lead">Recruiting, a question about a post, or a soccer take. Email works best.</p>
+    <a class="big link" href="mailto:hello@nnajiabraham.com">hello@nnajiabraham.com</a>
+    <ul class="socials">
+      <li><a href="https://www.github.com/nnajiabraham">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/nnajiabraham">LinkedIn</a></li>
+      <li><a href="https://www.medium.com/@nnajiabraham">Medium</a></li>
+      <li><a href="https://www.twitter.com/nnajiabraham">Twitter</a></li>
+    </ul>
+    <div class="footer-base">
+      <p class="status"><span class="eq eq--on" aria-hidden="true"><i></i><i></i><i></i></span><span class="k">now playing:</span> <span class="cycle" data-items="building an agents platform|listening to lo-fi|flying: PPL in progress|watching the F1 midfield">building an agents platform</span><span class="prog" aria-hidden="true"></span></p>
+      <small>© 2026 Abraham Nnaji · Red Hat Display / Text / Mono · no tracking</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

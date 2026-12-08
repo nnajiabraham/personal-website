@@ -30,7 +30,7 @@ function TagPage() {
   return (
     <>
       <header className="wrap wrap--read sheet page-head">
-        <Link className="mono link back" to="/blog">
+        <Link className="mono link back" to="/blog/">
           <span className="arrow arrow--back" aria-hidden="true">
             ←
           </span>{' '}

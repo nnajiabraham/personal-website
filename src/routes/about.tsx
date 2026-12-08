@@ -15,7 +15,7 @@ export const Route = createFileRoute('/about')({
 const photos = { cessna, garden, f1 }
 
 function AboutPage() {
-  const { header, work, how, outside, elsewhere } = about
+  const { header, work, outside, elsewhere } = about
   return (
     <>
       <header className="wrap wrap--read sheet about-head">
@@ -35,17 +35,6 @@ function AboutPage() {
         {work.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
-      </section>
-
-      <section className="wrap wrap--read sheet about-sec" aria-labelledby="how">
-        <h2 id="how">{how.heading}</h2>
-        <ul className="how">
-          {how.items.map((item) => (
-            <li key={item.title}>
-              <strong>{item.title}</strong> <span>{item.body}</span>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="wrap wrap--read sheet about-sec" aria-labelledby="outside">

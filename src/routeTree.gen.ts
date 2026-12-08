@@ -14,7 +14,6 @@ import { Route as R404RouteImport } from './routes/404'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
-import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
@@ -46,11 +45,6 @@ const ContactRoute = ContactRouteImport.update({
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsRoute = ProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResumeRoute = ResumeRouteImport.update({
@@ -95,7 +89,6 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/rss.xml': typeof RssDotxmlRoute
@@ -110,7 +103,6 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/rss.xml': typeof RssDotxmlRoute
@@ -126,7 +118,6 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/rss.xml': typeof RssDotxmlRoute
@@ -143,7 +134,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/llms.txt'
-    | '/projects'
     | '/resume'
     | '/robots.txt'
     | '/rss.xml'
@@ -158,7 +148,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/llms.txt'
-    | '/projects'
     | '/resume'
     | '/robots.txt'
     | '/rss.xml'
@@ -173,7 +162,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/llms.txt'
-    | '/projects'
     | '/resume'
     | '/robots.txt'
     | '/rss.xml'
@@ -189,7 +177,6 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
-  ProjectsRoute: typeof ProjectsRoute
   ResumeRoute: typeof ResumeRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
@@ -234,13 +221,6 @@ declare module '@tanstack/react-router' {
       path: '/llms.txt'
       fullPath: '/llms.txt'
       preLoaderRoute: typeof LlmsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects': {
-      id: '/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resume': {
@@ -301,7 +281,6 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
-  ProjectsRoute: ProjectsRoute,
   ResumeRoute: ResumeRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   RssDotxmlRoute: RssDotxmlRoute,

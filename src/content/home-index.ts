@@ -26,7 +26,7 @@ function workEntry(entry: WorkEntry): IndexEntry {
   return {
     group: 'work',
     id: `work-${entry.id}`,
-    search: searchable('work', entry.title, entry.summary, entry.meta, entry.problem, entry.did, entry.outcome, entry.tags),
+    search: searchable('work', entry.title, entry.summary, entry.meta),
     work: entry,
   }
 }
@@ -35,7 +35,7 @@ export function getHomeEntries(): IndexEntry[] {
   const { music, order, recentPosts } = home.index
   const queues: Record<IndexGroup, IndexEntry[]> = {
     writing: getFeaturedWriting(recentPosts).map(writingEntry),
-    work: work.filter((entry) => entry.featured).map(workEntry),
+    work: work.map(workEntry),
     music: [{ group: 'music', id: 'music', search: searchable('music', music.title, music.meta, music.search) }],
   }
   const ordered = order.flatMap((group) => queues[group].splice(0, 1))

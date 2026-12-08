@@ -17,9 +17,21 @@ Personal site of Abraham Nnaji: writing, work, resume and contact. Built with Ta
 | `make preview` | Serve the build locally |
 | `make lint` | ESLint |
 | `make check` | Lint, typecheck, validate content, build, and the em dash check |
+| `make resume-pdf` | Reprint the resume PDF from `/resume/` after editing `src/content/resume.ts`. Needs Chrome |
+| `make audit` | Size, axe and Lighthouse audits against the current build. Run `make check` first |
 | `make validate-content` | Validate every post, template and fixture |
 | `make new-post TEMPLATE=article SLUG=my-post` | Create a draft post. Templates: `article`, `note` |
 | `make deploy-status` | Netlify site status |
+
+## Audits
+
+`.github/workflows/ci.yml` runs on every pull request and on `master`. It runs `make check`, then `make audit-size`, `make audit-axe` and `make audit-lighthouse`. Lighthouse reports are uploaded as the `lighthouse-reports` artifact.
+
+- **Size.** `scripts/check-size.mjs` sums the gzipped size of every `/assets/*.js` that `dist/client/index.html` references. The budget is 135 KiB. The plan's target is 130 KiB.
+- **axe.** `scripts/check-axe.mjs` loads every prerendered `index.html` and `404.html` in Chromium. Any violation fails.
+- **Lighthouse.** `lighthouserc.json` audits Home and `/blog/install-gradle-ubuntu/` on the mobile profile. Accessibility and best practices must be 100. Performance and SEO only warn below 0.95 until a baseline is agreed.
+
+Locally, run `make check`, then `make audit`. The first axe run needs `pnpm exec playwright install chromium`. Lighthouse needs Chrome.
 
 ## Writing a post
 

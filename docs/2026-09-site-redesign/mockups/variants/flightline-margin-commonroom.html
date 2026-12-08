@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Three design variants · Abraham Nnaji</title>
+<style>
+@font-face{font-family:'Red Hat Text';src:url('assets/fonts/red-hat-text-400-normal.ttf') format('truetype');font-weight:400}
+:root{--paper:#F5F0E6;--raised:#FBF8F2;--ink:#2B2622;--secondary:#5C544C;--line:#DDD4C4;--highlight:#C9F53A}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.5 'Red Hat Text',sans-serif;background:transparent}
+button,select{font:inherit;color:inherit}button,select,a{touch-action:manipulation}:focus-visible{outline:2px solid #4F6A05;outline-offset:4px}
+.concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.concept{text-align:left;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:var(--paper)}
+.concept img{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;object-position:top}.concept span{display:block;padding:10px 12px;font-size:16px}
+.concept[aria-pressed=true]{border-color:var(--ink)}.concept[aria-pressed=true] span{background:var(--highlight)}
+.description{margin:16px 0 18px;color:var(--secondary)}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 0;border-block:1px solid var(--line);margin-bottom:16px}
+label{display:flex;gap:8px;align-items:center}select{padding:6px 26px 6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.open{margin-left:auto;color:var(--ink);text-decoration-color:var(--highlight);text-decoration-thickness:3px;text-underline-offset:4px}
+.viewer{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}.screen{display:block;width:100%;height:auto}.screen[hidden]{display:none}.viewer.phone{max-width:390px;margin-inline:auto}
+.notes{color:var(--secondary);font-size:13px;margin:16px 0 0}.notes p{margin:6px 0}
+@media(max-width:500px){.concept img{display:none}.concept span{font-size:13px;padding:12px 8px}.concepts{gap:6px}.controls{gap:10px;font-size:13px}.open{margin-left:0}.description{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="concepts" role="group" aria-label="Choose a design"><button type="button" class="concept" data-id="flightline" aria-pressed="false"><img src="flightline/screenshots/index-1440x900.png" alt="Flightline desktop home page"><span>Flightline</span></button><button type="button" class="concept" data-id="margin" aria-pressed="true"><img src="margin/screenshots/index-1440x900.png" alt="Margin desktop home page"><span>Margin</span></button><button type="button" class="concept" data-id="commonroom" aria-pressed="false"><img src="commonroom/screenshots/index-1440x900.png" alt="Commonroom desktop home page"><span>Commonroom</span></button></div>
+<p class="description" id="description" aria-live="polite"></p>
+<div class="controls">
+<label>Page <select id="page"><option value="index">Home</option><option value="blog-post">Article</option><option value="about">About</option></select></label>
+<label>View <select id="size"><option value="1440x900">1440 × 900</option><option value="390x844">390 × 844</option></select></label>
+<a class="open" id="open" href="margin/index.html" target="_blank" rel="noopener">Open the HTML ↗</a>
+</div>
+<div class="viewer" id="viewer"><img class="screen" data-concept="flightline" data-page="index" data-size="1440x900" src="flightline/screenshots/index-1440x900.png" width="1440" height="900" alt="Flightline: index at 1440x900" hidden><img class="screen" data-concept="flightline" data-page="index" data-size="390x844" src="flightline/screenshots/index-390x844.png" width="390" height="844" alt="Flightline: index at 390x844" hidden><img class="screen" data-concept="flightline" data-page="blog-post" data-size="1440x900" src="flightline/screenshots/blog-post-1440x900.png" width="1440" height="900" alt="Flightline: blog-post at 1440x900" hidden><img class="screen" data-concept="flightline" data-page="blog-post" data-size="390x844" src="flightline/screenshots/blog-post-390x844.png" width="390" height="844" alt="Flightline: blog-post at 390x844" hidden><img class="screen" data-concept="flightline" data-page="about" data-size="1440x900" src="flightline/screenshots/about-1440x900.png" width="1440" height="900" alt="Flightline: about at 1440x900" hidden><img class="screen" data-concept="flightline" data-page="about" data-size="390x844" src="flightline/screenshots/about-390x844.png" width="390" height="844" alt="Flightline: about at 390x844" hidden><img class="screen" data-concept="margin" data-page="index" data-size="1440x900" src="margin/screenshots/index-1440x900.png" width="1440" height="900" alt="Margin: index at 1440x900" hidden><img class="screen" data-concept="margin" data-page="index" data-size="390x844" src="margin/screenshots/index-390x844.png" width="390" height="844" alt="Margin: index at 390x844" hidden><img class="screen" data-concept="margin" data-page="blog-post" data-size="1440x900" src="margin/screenshots/blog-post-1440x900.png" width="1440" height="900" alt="Margin: blog-post at 1440x900" hidden><img class="screen" data-concept="margin" data-page="blog-post" data-size="390x844" src="margin/screenshots/blog-post-390x844.png" width="390" height="844" alt="Margin: blog-post at 390x844" hidden><img class="screen" data-concept="margin" data-page="about" data-size="1440x900" src="margin/screenshots/about-1440x900.png" width="1440" height="900" alt="Margin: about at 1440x900" hidden><img class="screen" data-concept="margin" data-page="about" data-size="390x844" src="margin/screenshots/about-390x844.png" width="390" height="844" alt="Margin: about at 390x844" hidden><img class="screen" data-concept="commonroom" data-page="index" data-size="1440x900" src="commonroom/screenshots/index-1440x900.png" width="1440" height="900" alt="Commonroom: index at 1440x900" hidden><img class="screen" data-concept="commonroom" data-page="index" data-size="390x844" src="commonroom/screenshots/index-390x844.png" width="390" height="844" alt="Commonroom: index at 390x844" hidden><img class="screen" data-concept="commonroom" data-page="blog-post" data-size="1440x900" src="commonroom/screenshots/blog-post-1440x900.png" width="1440" height="900" alt="Commonroom: blog-post at 1440x900" hidden><img class="screen" data-concept="commonroom" data-page="blog-post" data-size="390x844" src="commonroom/screenshots/blog-post-390x844.png" width="390" height="844" alt="Commonroom: blog-post at 390x844" hidden><img class="screen" data-concept="commonroom" data-page="about" data-size="1440x900" src="commonroom/screenshots/about-1440x900.png" width="1440" height="900" alt="Commonroom: about at 1440x900" hidden><img class="screen" data-concept="commonroom" data-page="about" data-size="390x844" src="commonroom/screenshots/about-390x844.png" width="390" height="844" alt="Commonroom: about at 390x844" hidden></div>
+<div class="notes"><p>Each option contains three complete pages, with the same copy, palette, Red Hat fonts, and dark album tile.</p><p id="rule"></p><p>Refined after desktop and phone review. All 18 requested captures saved. No fixed rule waived.</p></div>
+<script>
+const concepts=[{"id": "flightline", "name": "Flightline", "desc": "Precise rules. Open manifest. Square corners.", "rule": "Temptation: green-yellow telemetry text. Kept ink text with accent marks."}, {"id": "margin", "name": "Margin", "desc": "Open lists. Marginal labels. Editorial whitespace.", "rule": "Temptation: a serif body. Kept Red Hat Text and varied the composition."}, {"id": "commonroom", "name": "Commonroom", "desc": "Soft paper panels. Reading cards. A warmer rhythm.", "rule": "Temptation: bigger photos and background glows. Kept small photos and flat surfaces."}];
+let selected='margin';
+const page=document.querySelector('#page'),size=document.querySelector('#size');
+function update(){
+ const item=concepts.find(c=>c.id===selected);
+ document.querySelectorAll('.concept').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===selected)));
+ document.querySelector('#description').textContent=item.desc;
+ document.querySelector('#rule').textContent=item.rule;
+ document.querySelector('#open').href=selected+'/'+page.value+'.html';
+ document.querySelector('#viewer').classList.toggle('phone',size.value==='390x844');
+ document.querySelectorAll('.screen').forEach(img=>img.hidden=!(img.dataset.concept===selected&&img.dataset.page===page.value&&img.dataset.size===size.value));
+}
+document.querySelectorAll('.concept').forEach(button=>button.addEventListener('click',()=>{selected=button.dataset.id;update()}));
+page.addEventListener('change',update);size.addEventListener('change',update);update();
+</script></body></html>
